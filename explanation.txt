@@ -1,0 +1,973 @@
+SemGuard – Complete Project Explanation From Basics to Implementation
+I went through your newly uploaded 15-page SemGuard research paper, including its proposed architecture, evaluation methodology, datasets, technology stack and implementation timeline.
+
+I'll explain it as a teacher would explain a project to a beginner. The goal is that you should understand not only what each component does, but also why it is needed, how the components communicate, and how you will actually build the project.
+1. Understanding the project in simple words
+SemGuard
+Invariant-Guided Verification of LLM-Generated Repairs for Silent Semantic Drift in Data Pipelines
+Generative AI + Data Engineering + Software Testing
+
+
+
+
+
+
+
+
+medium.com
+
+
+
+First, let's understand the problem your project is trying to solve.
+
+Imagine an online shopping company has a database containing:
+Product	Price	Quantity	Total
+Laptop	500	2	1000
+Phone	300	1	300
+Tablet	200	3	600
+
+The company uses this data to generate reports and dashboards.
+
+Now imagine that the application sending data to the database changes the price format.
+
+Earlier:
+- 500 means $500.
+- 300 means $300.
+After the application update:
+- 50000 means $500.
+- 30000 means $300.
+The problem is that the column is still called Price, and it is still a numeric column.
+
+Therefore:
+- The column name has not changed.
+- The data type has not changed.
+- The database may not show any error.
+- The pipeline may continue running normally.
+But the meaning of the data has changed!
+
+This is called Silent Semantic Drift.
+What happens without SemGuard?
+Wrong data
+Incorrect values enter the database
+
+Incorrect reports and dashboards
+
+Wrong business decisions
+
+
+How does SemGuard solve this?
+SemGuard is a system that:
+1. Learns how correct data should behave using historical data.
+2. Detects unexpected changes in incoming data.
+3. Uses an LLM (AI model) to suggest a correction.
+4. Independently verifies whether the correction is actually correct.
+5. Accepts the data only if verification passes.
+6. Otherwise, asks the AI to correct its suggestion or sends the data for human review.
+The central idea: AI suggests the repair, but an independent verification system decides whether to trust it.
+
+2. Main objective of the project
+Your project's main objective is:
+
+To prevent silent data corruption by verifying LLM-generated data repairs using historical relationships (invariants) and metamorphic testing before accepting repaired data into a data pipeline.
+
+Let's break that sentence down.
+Term	Simple meaning
+Silent data corruption	Data becomes incorrect without showing an error
+LLM-generated repair	AI suggests how to correct the data
+Historical relationships	Rules learned from previously correct data
+Invariants	Relationships that should remain true
+Metamorphic testing	Checks whether expected properties remain consistent
+Verification	Checks whether the AI's correction is safe
+
+What is the actual research problem?
+Suppose an LLM generates a correction that is 90% accurate.
+
+That still means some corrections can be wrong.
+
+If those wrong corrections are accepted, they can silently damage the company's data.
+
+Your project focuses on the remaining errors that ordinary validation methods may fail to catch.
+
+Your aim is not simply to build another AI data-cleaning application.
+
+Your aim is to build a trustworthy AI-based data repair system.
+
+3. Key idea – what makes SemGuard special?
+There are three major ideas behind your project.
+1. Learn relationships from historical data
+
+The system studies old, clean data and learns rules between columns.
+
+2. Independently verify AI-generated repairs
+
+The AI proposes a correction, but another component checks whether it satisfies the learned rules.
+
+3. Give feedback and retry
+
+If the correction is wrong, the verifier tells the AI exactly what failed, allowing it to try again.
+
+These three ideas are the foundation of your research.
+4. Complete project architecture
+Your research paper presents the architecture on page 7.
+
+It has five main components:
+1. Drift Trigger
+2. Invariant Miner
+3. LLM Repair Proposer
+4. Verifier
+5. Counterexample-Guided Retry Loop
+There is also a human escalation mechanism.
+
+Here is the architecture explained in a simplified form:
+Historical Clean Data
+
+Previously verified records
+
+Invariant Miner
+
+Learns relationships between columns
+
+Learned Invariant Rules
+
+
+Incoming Data
+
+New CSV / database records
+
+Drift Trigger
+
+Schema diff + statistical tests + invariant checks
+
+LLM Repair Proposer
+
+Suggests Python / SQL transformation or repair template
+
+Verifier
+
+Checks invariants and metamorphic properties
+
+Decision
+PASS
+
+Apply repair
+
+
+FAIL
+
+Counterexample
+
+
+
+
+If failed, feedback goes back to the LLM for a retry.
+
+Retry limit reached?
+
+Quarantine data and escalate to human review
+
+
+Now let's understand every component in detail.
+Component 1: Invariant Miner
+This component works with historical clean data.
+
+What is an invariant?
+
+An invariant is a rule or relationship that should remain true in a dataset.
+
+For example, consider an employee salary dataset.
+Employee	Basic Salary	Bonus	Total Salary
+A	20000	5000	25000
+B	30000	4000	34000
+C	25000	5000	30000
+
+The system can learn this relationship:
+\[
+TotalSalary=BasicSalary+Bonus
+\]
+
+This is an invariant.
+
+If new data arrives where the total salary is incorrect, the system can identify the violation.
+Six invariant types in your research paper
+Type	Meaning	Example
+1. Ordering and range	Checks order and valid limits	Start date before end date
+2. Arithmetic identity	Checks mathematical relationships	Total = Price × Quantity
+3. Functional dependency	One column determines another	Employee ID determines employee name
+4. Joint category-numeric	Checks numerical patterns within categories	Payment type and average fare
+5. Cross-column correlation	Checks relationships between numerical columns	Distance and trip duration
+6. Null/sentinel profile	Checks missing-value patterns	Empty strings were never used before
+
+Why are these important?
+
+Because checking columns individually is not always enough.
+
+Suppose two columns are swapped:
+- Distance becomes Duration.
+- Duration becomes Distance.
+If both columns contain similar numerical ranges, ordinary validation might not detect the issue.
+
+But their relationships with other columns may change.
+
+The invariant miner helps identify such problems.
+Component 2: Drift Trigger
+This component monitors incoming data.
+
+It checks three things:
+
+A. Schema comparison
+
+Checks whether:
+- Column names changed.
+- Columns were added or removed.
+- Data types changed.
+B. Statistical drift detection
+
+Checks whether the data distribution has changed unexpectedly.
+
+Your paper mentions:
+- KS Test (Kolmogorov–Smirnov Test)
+- PSI (Population Stability Index)
+For example, if the average fare suddenly increases dramatically, the system may flag the batch.
+
+C. Invariant violation detection
+
+Checks whether relationships learned from historical data are being violated.
+
+This is especially important for silent semantic drift.
+
+The trigger sends suspicious data for repair processing. Its checks are complementary: a drift that evades schema and marginal statistical checks may still violate a relational invariant.
+Component 3: LLM Repair Proposer
+This is where Generative AI comes into the project.
+
+LLM means Large Language Model.
+
+Your paper proposes using Qwen2.5-Coder models.
+
+The LLM receives:
+- Drift description.
+- Sample rows.
+- Column information.
+- Available repair templates.
+It then suggests a correction.
+
+For example, if the price column has changed from dollars to cents, it may suggest:
+df["price"] = df["price"] / 100
+
+
+
+Your paper proposes two ways of generating repairs:
+1. Template-based repair: select a predefined correction.
+2. Code-based repair: generate a short Python or SQL transformation.
+Examples of predefined repair templates:
+Repair template	What it does
+Unit scaling	Converts cents into dollars
+Null normalization	Converts empty strings into null values
+Timezone conversion	Converts timestamps into the expected timezone
+Code remapping	Corrects changed category codes
+Column swap	Restores exchanged columns
+
+Why use templates?
+
+Because smaller LLMs can sometimes generate incorrect code. Templates restrict the possible repair operations and make them easier to test.
+Component 4: Verifier
+Most important safety component
+This component independently checks whether the LLM's correction is correct.
+
+It does not simply believe the AI's answer.
+
+It runs the suggested transformation in a sandbox and checks two major things.
+
+A. Invariant verification
+
+Suppose the rule is:
+\[
+Total=Price\times Quantity
+\]
+
+The verifier checks whether the repaired data satisfies that relationship.
+Price	Quantity	Total	Verification
+500	2	1000	Pass
+300	3	900	Pass
+200	2	600	Fail
+
+The third row violates the invariant.
+
+B. Metamorphic testing
+
+This is another important concept.
+
+Sometimes we don't have the exact correct answer for every incoming record.
+
+Metamorphic testing checks whether expected relationships remain consistent when we change the input in a controlled way.
+
+Your paper mentions four checks:
+Test	Simple explanation
+Order invariance	Shuffling rows should not change the repaired values
+Row-count and key preservation	Repair should not unexpectedly delete, add or alter important records
+Idempotence	Applying the repair again to already-clean data should not change it
+Inverse consistency	Reversible transformations should behave consistently
+
+For example, if a repair converts cents to dollars, converting dollars back to cents should recover the original values.
+
+This is a useful way to detect incorrect transformations without needing a manually written answer for every test.
+Component 5: Counterexample-Guided Retry Loop
+This is the feedback mechanism.
+
+Let's say the LLM suggests a wrong correction.
+
+The verifier identifies exactly what failed and returns that information to the LLM.
+
+Example:
+First attempt
+Failed verification
+LLM suggests a repair.
+df["price"] = df["price"] / 100
+
+
+
+Verifier feedback
+
+"The repaired data violates the relationship between price, quantity and total. Check the affected rows."
+
+Second attempt
+Passed verification
+LLM revises its correction using the failure information.
+
+Final result
+
+The repair is accepted only if all required verification checks pass.
+
+Your research paper specifies a baseline configuration of one retry, meaning N = 1.
+
+If the repair still fails after that retry, the system quarantines the batch and sends it for human review.
+
+This is called Counterexample-Guided Repair.
+
+A counterexample is simply an example that proves a particular rule has been violated.
+
+5. Complete workflow – how the project works from beginning to end
+Now let's connect everything using one complete example.
+
+Imagine you are building SemGuard for a taxi company.
+
+The company stores trip information.
+Step 1: Collect historical clean data
+The system loads previously verified taxi records.
+
+For example:
+Trip ID	Distance	Fare	Duration
+101	5 km	20	15 min
+102	8 km	30	25 min
+103	3 km	12	10 min
+
+This is the reference data.
+Step 2: Learn invariants
+The invariant miner studies historical records.
+
+It learns:
+- Distance and fare have a historical relationship.
+- Duration must be positive.
+- Trip ID should be unique.
+- Payment categories have particular numerical patterns.
+These rules are stored for future verification.
+Step 3: Receive new incoming data
+The company sends another batch.
+
+But its application has started storing fare in cents instead of dollars.
+Trip ID	Distance	Fare	Duration
+104	5 km	2000	15 min
+105	8 km	3000	25 min
+
+Step 4: Detect the drift
+The Drift Trigger compares incoming data with historical information.
+
+It finds that the fare values have changed unexpectedly.
+
+It flags the batch for investigation.
+Step 5: Generate a repair using the LLM
+The LLM receives the drift description and sample records.
+
+It suggests:
+df["fare"] = df["fare"] / 100
+
+
+
+Step 6: Verify the suggested repair
+The verifier runs the correction in an isolated environment.
+
+It checks:
+- Whether the repaired values are consistent with historical relationships.
+- Whether important columns remain consistent.
+- Whether row counts and IDs are preserved.
+- Whether metamorphic tests pass.
+Step 7: Make a decision
+There are two possibilities:
+PASS
+Repair accepted
+
+The data can move to the next pipeline stage.
+
+
+FAIL
+Repair rejected
+
+Counterexample returned to the LLM.
+
+
+
+Step 8: Retry or human review
+If verification fails, the LLM gets another chance.
+
+If the second attempt fails, the data is quarantined.
+
+A human reviews the issue before the data can be accepted.
+
+That is the complete workflow of SemGuard.
+
+One important technical point: passing the checks does not mathematically guarantee that every repair is correct. The quality of the historical rules and their coverage determines what errors can be detected. This is why your research also measures false positives and silent corruption.
+
+6. Datasets used in the project
+Your research paper specifies two primary datasets and one optional dataset.
+Dataset 1: NYC Taxi Trip Records
+
+
+
+
+
+
+
+
+
+
+NYC Taxi Dataset
+Primary dataset
+Publicly available real-world taxi trip records.
+
+
+It contains information such as:
+- Pickup and drop-off timestamps.
+- Trip distance.
+- Fare amount.
+- Payment type.
+- Passenger information.
+Why are we using it?
+
+To test whether SemGuard can identify and correct:
+- Fare unit changes.
+- Timezone changes.
+- Payment category recoding.
+- Other changes in trip information.
+Dataset 2: TPC-H
+
+
+
+
+
+
+
+
+
+
+TPC-H Dataset
+Primary dataset
+A relational database benchmark generated using DuckDB.
+
+
+It contains business-related tables and columns such as:
+- Prices.
+- Quantities.
+- Dates.
+- Order information.
+- Status flags.
+Why are we using it?
+
+To test:
+- Arithmetic relationships.
+- Column swaps.
+- Category code changes.
+- Cross-column dependencies.
+Dataset 3: Optional dataset
+Your paper suggests including one more open tabular dataset if time permits.
+
+This helps test whether the system works beyond the two primary datasets.
+Important: What is SemDrift-Eval?
+SemDrift-Eval is your proposed evaluation suite.
+
+It is not a separate dataset that you simply download.
+
+You create it by taking clean datasets and deliberately introducing controlled errors.
+
+For every test case, you store:
+1. Original clean data.
+2. Drifted data.
+3. Drift type and parameters.
+4. Ground-truth repair (the known correct transformation).
+For example:
+Original data
+₹500
+Illustrative price in original unit
+
+Inject a unit drift
+50000
+Value represented in cents
+
+Ground-truth repair
+
+Divide by 100.
+500
+Restored original value
+
+This is how you know whether the repair generated by the LLM is correct during evaluation.
+Six drift types in SemDrift-Eval
+ID	Drift type	Example
+D1	Unit scaling	Dollars to cents
+D2	Null sentinel change	NULL to empty string
+D3	Timezone shift	UTC to local time
+D4	Category renumbering	Approved and rejected codes swapped
+D5	Cross-column swap	Two columns exchanged
+D6	Rename control	Column name changed
+
+D1–D5 are the main schema-preserving cases. D6 is a control case because normal schema comparison should detect it.
+
+7. Technologies and tools used
+This is your complete proposed technology stack from pages 11–12 of the paper.
+
+The important thing is to understand why each technology is used, not just memorize its name.
+A. Programming and data processing
+Technology	Why we use it
+Python	Main programming language
+Pandas	Load, clean and manipulate datasets
+DuckDB	Query relational data and generate TPC-H
+PyArrow	Efficient tabular data representation
+
+Example: Pandas is responsible for loading a CSV file, applying transformations and checking the resulting data.
+B. Drift detection and validation
+Technology	Why we use it
+Great Expectations	Define and execute data quality checks
+Evidently	Monitor changes in data distributions
+SciPy	Perform statistical calculations and KS tests
+Custom Python modules	Implement PSI, historical checks and drift rules
+
+Example: Evidently or SciPy can help identify when the distribution of fare values changes unexpectedly.
+C. Invariant mining
+Technology	Why we use it
+scikit-learn	Statistical and relationship analysis
+SciPy	Correlation and statistical tests
+Custom Python rules	Learn and verify project-specific invariants
+
+The custom Python module is particularly important because your six invariant families require project-specific logic.
+D. LLM and Generative AI
+
+
+
+
+
+
+
+
+
+
+Qwen2.5-Coder 3B Instruct
+Primary proposed model
+Small code-oriented model for generating repairs.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Qwen2.5-Coder 7B Instruct
+
+Larger model for comparison, if hardware permits.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Ollama
+
+Runs local AI models on your computer.
+
+
+
+
+
+
+
+
+
+
+
+
+
+llama.cpp
+
+Alternative lightweight runtime for local models.
+
+
+
+What is quantization?
+Your paper proposes 4-bit quantized models.
+
+Normally, AI models require a lot of memory.
+
+Quantization reduces the memory needed to store model weights.
+
+For example:
+- A full-precision model uses more memory.
+- A 4-bit model uses much less memory.
+- This makes it more practical to run smaller models on CPU.
+This is important because your research aims to be reproducible without expensive GPUs.
+What about Gemini?
+Your paper also allows Gemini as an optional hosted LLM.
+
+You can compare:
+- Local Qwen model.
+- Hosted Gemini model.
+Gemini may produce stronger repair suggestions, but it requires an internet connection and API access. It is not part of the strictly open-source primary configuration.
+
+My recommendation is to keep Qwen as your main model and Gemini as an optional comparison.
+E. Testing and sandboxing
+Technology	Purpose
+pytest	Run automated verification tests
+Hypothesis	Generate test cases and test properties
+Docker	Isolate generated code execution
+Python subprocess	Alternative isolated execution with timeouts
+
+Why is sandboxing needed?
+
+Imagine the LLM generates Python code.
+
+You should not execute arbitrary AI-generated code directly on your main computer.
+
+Instead, it must run in a restricted environment with:
+- Limited permissions.
+- Execution time limits.
+- Restricted file access.
+- No unrestricted network access.
+This protects the system.
+F. Experiment tracking and visualization
+Technology	Purpose
+MLflow	Track experimental runs
+CSV / JSON	Store results and logs
+Jupyter Notebook	Experimentation and analysis
+Matplotlib	Generate graphs
+Git / GitHub	Version control and code hosting
+LaTeX	Research paper preparation
+Zenodo	Archive research artifact
+
+Complete technology stack at a glance
+SemGuard technology stack
+Programming
+
+Python
+
+
+Data processing
+
+Pandas, DuckDB, PyArrow
+
+
+Drift detection
+
+Great Expectations, Evidently, SciPy
+
+
+Invariant mining
+
+scikit-learn, SciPy, Custom Python
+
+
+LLM
+
+Qwen2.5-Coder 3B / 7B
+
+
+Model runtime
+
+Ollama / llama.cpp
+
+
+Testing
+
+pytest, Hypothesis
+
+
+Sandbox
+
+Docker / subprocess
+
+
+Experiment tracking
+
+MLflow, CSV, JSON
+
+
+Visualization
+
+Jupyter, Matplotlib
+
+
+
+
+8. How will you evaluate whether your project works?
+You cannot simply say that SemGuard works. You must demonstrate it through experiments.
+
+Your paper proposes comparing SemGuard with six baseline approaches.
+Method	Explanation
+B0	Accept every LLM repair without verification
+B1	Schema checks and sample validation
+B2	Statistical checks using KS and PSI
+B3	Historical data overlap checks
+B4	Basic static and metamorphic verification
+B5	LLM-as-judge
+SemGuard N=0	Invariant verification without retry
+SemGuard N=1	Invariant verification with one retry
+
+What are the evaluation metrics?
+1. Silent Corruption Rate (SCR)
+
+Measures how many incorrect repairs are accepted.
+
+Your goal is to reduce it.
+
+2. False Positive Rate (FPR)
+
+Measures how many correct repairs are wrongly rejected.
+
+Your goal is to keep it low.
+
+3. Repair Correctness
+
+Measures how many final repairs match the correct expected output.
+
+4. Escalation Rate
+
+Measures how often the system needs human intervention.
+
+5. Latency Overhead
+
+Measures the extra time taken for verification and retry.
+
+For example, suppose 100 repairs are attempted:
+- 90 are correct.
+- 10 are incorrect.
+- The verifier accepts 95.
+- Of those accepted repairs, 5 are incorrect.
+Then:
+\[
+SCR=\frac{5}{95}\times100=5.26\%
+\]
+
+This is the silent-corruption rate.
+
+Your project should compare this rate across all baseline methods.
+Research paper status
+Your paper currently contains placeholders for experimental results. The proposed improvement of SemGuard has not yet been established. You must implement the system, run the experiments and report the actual results honestly.
+
+9. What exactly are you going to build?
+This is important because understanding a research paper and implementing it are two different things.
+
+Your final project can be divided into these modules:
+Module	What you will implement
+1. Dataset Loader	Upload and load NYC Taxi / TPC-H data
+2. Drift Generator	Artificially introduce the six types of drift
+3. Invariant Miner	Learn relationships from clean historical data
+4. Drift Detector	Detect changes using schema, statistical and invariant checks
+5. LLM Repair Agent	Generate repair templates or Python/SQL code
+6. Verifier	Execute repairs safely and check invariants
+7. Feedback Loop	Send counterexamples back to the LLM
+8. Evaluation Engine	Calculate SCR, FPR, correctness and latency
+9. Dashboard	Display detected issues, repair suggestions and verification results
+
+Suggested implementation workflow
+1. Week 1 – Dataset and drift generation
+   
+   Download NYC Taxi data, generate TPC-H data using DuckDB, and create controlled drift cases.
+2. Week 2 – Invariant Miner and Drift Detector
+   
+   Implement the six invariant families and statistical checks.
+3. Week 3 – LLM Repair Proposer
+   
+   Integrate Qwen with Ollama or llama.cpp. Implement repair templates and code generation.
+4. Week 4 – Verifier and Retry Loop
+   
+   Implement metamorphic testing, sandbox execution, counterexample feedback and human escalation.
+5. Week 5 – Evaluation and Dashboard
+   
+   Run baseline comparisons, calculate metrics and create visualizations.
+Your paper originally proposes a four-week implementation timeline. The five-stage breakdown above is a more detailed practical version.
+10. What will your final project look like?
+I recommend building a simple Streamlit dashboard as the user interface.
+
+You do not need a complicated frontend.
+SemGuard Dashboard
+Proposed UI
+
+Upload dataset
+Upload CSV file
+
+Historical or incoming dataset
+
+Select operation
+Learn invariants
+Inject drift
+Detect drift
+
+
+Drift detection results
+3
+Drift alerts
+
+
+2
+Invariant violations
+
+
+
+AI repair suggestion
+df["fare"] = df["fare"] / 100
+
+
+
+
+Verification result
+Invariant checks
+Passed
+
+Metamorphic checks
+Passed
+
+Final status
+Accepted
+
+Illustrative dashboard preview only; these are not actual experimental results.
+
+
+This dashboard would make your project easy to demonstrate during your final-year project review.
+
+11. What is the novelty of your project?
+This is particularly important if your guide asks, "What is different about your project?"
+
+Your research paper explicitly acknowledges that some of the individual techniques already exist.
+
+For example:
+- Data drift detection already exists.
+- Invariant mining already exists.
+- Metamorphic testing already exists.
+- LLM-based data repair already exists.
+You are not claiming to have invented all these techniques.
+
+Your proposed contribution is combining them for a particular problem: safely accepting LLM-generated repairs for silent semantic drift.
+
+Your four main contributions are:
+1. Using cross-column relational invariants as an independent acceptance gate.
+2. Adding joint category-numeric checks to detect frequency-preserving category changes.
+3. Connecting verification failures to the LLM through counterexample-guided retries.
+4. Evaluating different verification methods based on whether they allow incorrect repairs to pass.
+This is an incremental research contribution, and your paper correctly describes it that way.
+
+12. Important limitations you should know
+Your project is feasible, but there are some challenges.
+Challenge	How to handle it
+Historical data may already contain errors	Use a stability check before learning invariants
+Legitimate business changes may trigger alerts	Measure false-positive rate
+Small LLM may generate incorrect code	Use predefined repair templates
+Generated code may be unsafe	Use sandbox execution
+Synthetic drift may not represent all real incidents	Clearly document the limitation
+No GPU available	Use quantized 3B model on CPU
+Some errors may pass all checks	Report silent-corruption rate honestly
+
+One particularly important limitation: historical relationships do not always represent permanent business rules. For example, a legitimate change in pricing policy could change a historical relationship. Your system must be able to escalate uncertain cases instead of automatically forcing old rules.
+
+13. Most important viva questions
+Try answering these without looking at the explanations.
+Test your understanding
+0/10 answered
+
+1. What is Silent Semantic Drift?
+Reveal answer
+
+2. What is the main objective of SemGuard?
+Reveal answer
+
+3. What is an invariant?
+Reveal answer
+
+4. Why do we need an LLM?
+Reveal answer
+
+5. Why do we need a verifier?
+Reveal answer
+
+6. What is metamorphic testing?
+Reveal answer
+
+7. What is a counterexample?
+Reveal answer
+
+8. Why use NYC Taxi and TPC-H?
+Reveal answer
+
+9. What is SemDrift-Eval?
+Reveal answer
+
+10. Can SemGuard run without a GPU?
+Reveal answer
+
+
+14. Final understanding – everything in one table
+Project detail	Answer
+Project name	SemGuard
+Domain	Generative AI and Data Engineering
+Problem	Silent Semantic Drift
+Main objective	Safely verify AI-generated data repairs
+Main idea	AI repair + independent verification
+Architecture	Drift Trigger, Invariant Miner, LLM Proposer, Verifier, Retry Loop
+Programming language	Python
+AI model	Qwen2.5-Coder 3B / 7B
+Model runtime	Ollama / llama.cpp
+Data processing	Pandas, DuckDB, PyArrow
+Validation	Great Expectations, Evidently, SciPy
+Testing	pytest, Hypothesis
+Datasets	NYC Taxi, TPC-H
+Evaluation suite	SemDrift-Eval
+Interface suggestion	Streamlit
+Final output	Accepted repaired data or human escalation
+
+My recommendation for your project
+I would suggest that you learn and implement SemGuard in this exact order:
+1. First understand data pipelines and silent semantic drift.
+2. Learn Pandas and how to introduce artificial drift into CSV datasets.
+3. Understand and implement invariants using Python.
+4. Implement statistical drift detection.
+5. Integrate Qwen through Ollama.
+6. Build the repair proposer.
+7. Implement the independent verifier and metamorphic tests.
+8. Connect the retry mechanism.
+9. Build the Streamlit dashboard.
+10. Run experiments and compare results.
+Do not start with the LLM integration. The heart of your research is the invariant-based verification mechanism. If you understand and implement that correctly, integrating the LLM will become much easier.
+
+The one sentence I want you to remember is:
+SemGuard uses historical data to learn how data should behave, uses AI to suggest corrections when something goes wrong, and independently verifies those corrections before allowing them into the data pipeline.
+
+That is your entire project in simple words.
+
+Reference: Your SemGuard research paper, especially pages 1–13, covering the problem formulation, architecture, datasets, evaluation design and technology stack. 
+SemGuard Invariant-Guided Verification of LLM-Generated Repairs for Silent Seman (1).pdf

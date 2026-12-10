@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+data/*.parquet
+data/*.tmp
+cache/
+results/
+.pytest_cache/

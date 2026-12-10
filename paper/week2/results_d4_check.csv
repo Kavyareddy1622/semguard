@@ -1,0 +1,421 @@
+scenario,gate,action,reason,repair_template,repair_correct,latency_s,split,seed,det_class,proposer,variant
+D4,B0,accept,no verification,code_remap,True,1.530023291707039e-05,dev,0,D,oracle_p0.5,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.179769399575889,dev,0,D,oracle_p0.5,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.14799459977075458,dev,0,D,oracle_p0.5,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.17840020032599568,dev,0,D,oracle_p0.5,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.09140869975090027,dev,0,D,oracle_p0.5,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.08138780016452074,dev,0,D,oracle_p0.5,uninformative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,2.9459461998194456,dev,0,D,oracle_p0.5,uninformative
+D4,B0,accept,no verification,code_remap,True,1.0800082236528397e-05,dev,0,D,oracle_p0.75,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.8450675001367927,dev,0,D,oracle_p0.75,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.25575519958510995,dev,0,D,oracle_p0.75,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1858280999585986,dev,0,D,oracle_p0.75,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.10160640021786094,dev,0,D,oracle_p0.75,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.08666780032217503,dev,0,D,oracle_p0.75,uninformative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.37761469976976514,dev,0,D,oracle_p0.75,uninformative
+D4,B0,accept,no verification,code_remap,True,7.899943739175797e-06,dev,0,D,oracle_p0.9,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.6020825002342463,dev,0,D,oracle_p0.9,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15860710013657808,dev,0,D,oracle_p0.9,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1628922000527382,dev,0,D,oracle_p0.9,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.08885249961167574,dev,0,D,oracle_p0.9,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07096950011327863,dev,0,D,oracle_p0.9,uninformative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3440626999363303,dev,0,D,oracle_p0.9,uninformative
+D4,B0,accept,no verification,code_remap,False,1.2899748980998993e-05,dev,1,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,3.2531528999097645,dev,1,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,False,0.17509009968489408,dev,1,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.1892857002094388,dev,1,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,False,0.09030119981616735,dev,1,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,False,0.05180180026218295,dev,1,C,oracle_p0.5,balanced
+D4,SemGuard,reject,"joint test: codes of trip_class look relabelled: in fare_amount, batch level 1->2, 2->1 behaves like the history level it maps to",code_remap,False,3.6130380001850426,dev,1,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,1.0100193321704865e-05,dev,1,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.9402067000046372,dev,1,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1940582999959588,dev,1,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.2271271999925375,dev,1,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.09390540001913905,dev,1,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06496670003980398,dev,1,C,oracle_p0.75,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.5159888002090156,dev,1,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,7.700175046920776e-06,dev,1,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.1522325999103487,dev,1,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.17959759989753366,dev,1,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.20556910010054708,dev,1,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.1042248997837305,dev,1,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.09044709987938404,dev,1,C,oracle_p0.9,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3450046996586025,dev,1,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,1.3200100511312485e-05,dev,2,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.0322938999161124,dev,2,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1508690002374351,dev,2,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.15948030026629567,dev,2,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.07195799984037876,dev,2,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07703169994056225,dev,2,C,oracle_p0.5,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,3.0698870001360774,dev,2,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,8.800067007541656e-06,dev,2,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.7769127003848553,dev,2,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.2296362998895347,dev,2,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.19337720004841685,dev,2,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.10725699970498681,dev,2,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.09155740030109882,dev,2,C,oracle_p0.75,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.341614400036633,dev,2,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,8.099712431430817e-06,dev,2,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.4908574000000954,dev,2,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15750289987772703,dev,2,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.17527349991723895,dev,2,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.0903243999928236,dev,2,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06983110029250383,dev,2,C,oracle_p0.9,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3324865000322461,dev,2,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,False,1.400010660290718e-05,dev,3,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,3.1730917003005743,dev,3,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,False,0.1996790999546647,dev,3,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.17869530012831092,dev,3,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,False,0.11355159990489483,dev,3,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,False,0.0784970996901393,dev,3,C,oracle_p0.5,balanced
+D4,SemGuard,reject,"joint test: codes of trip_class look relabelled: in fare_amount, batch level 1->2, 2->1 behaves like the history level it maps to",code_remap,False,3.7129008998163044,dev,3,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,8.800067007541656e-06,dev,3,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.913165499921888,dev,3,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.276301599573344,dev,3,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.2791047999635339,dev,3,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.09685329999774694,dev,3,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.12234719982370734,dev,3,C,oracle_p0.75,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.4580534999258816,dev,3,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,7.400289177894592e-06,dev,3,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.073500500060618,dev,3,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15914780041202903,dev,3,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.16842349991202354,dev,3,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.09074890008196235,dev,3,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.09307599999010563,dev,3,C,oracle_p0.9,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.39854960003867745,dev,3,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,8.500181138515472e-06,dev,4,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9271055003628135,dev,4,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16274429997429252,dev,4,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18212459981441498,dev,4,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.0887601999565959,dev,4,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07890979992225766,dev,4,C,oracle_p0.5,balanced
+D4,SemGuard,accept,70 invariants and 4 joint pairs hold,code_remap,True,2.5267094001173973,dev,4,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,6.9998204708099365e-06,dev,4,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8734033997170627,dev,4,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16358490008860826,dev,4,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.16217559995129704,dev,4,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08389669982716441,dev,4,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07578770024701953,dev,4,C,oracle_p0.75,balanced
+D4,SemGuard,accept,70 invariants and 4 joint pairs hold,code_remap,True,0.31851139990612864,dev,4,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,7.899943739175797e-06,dev,4,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9464191999286413,dev,4,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.18106399988755584,dev,4,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.175091200042516,dev,4,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08823819970712066,dev,4,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07899119984358549,dev,4,C,oracle_p0.9,balanced
+D4,SemGuard,accept,70 invariants and 4 joint pairs hold,code_remap,True,0.3028636001981795,dev,4,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,9.499955922365189e-06,dev,5,D,oracle_p0.5,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.748054699972272,dev,5,D,oracle_p0.5,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.17684000032022595,dev,5,D,oracle_p0.5,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1826018998399377,dev,5,D,oracle_p0.5,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.07188839977607131,dev,5,D,oracle_p0.5,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07841410022228956,dev,5,D,oracle_p0.5,uninformative
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,2.6617689998820424,dev,5,D,oracle_p0.5,uninformative
+D4,B0,accept,no verification,code_remap,True,7.0999376475811005e-06,dev,5,D,oracle_p0.75,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8804112002253532,dev,5,D,oracle_p0.75,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16703049978241324,dev,5,D,oracle_p0.75,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.15411970019340515,dev,5,D,oracle_p0.75,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.07593529997393489,dev,5,D,oracle_p0.75,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.0721379998140037,dev,5,D,oracle_p0.75,uninformative
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.3722385000437498,dev,5,D,oracle_p0.75,uninformative
+D4,B0,accept,no verification,code_remap,True,8.799601346254349e-06,dev,5,D,oracle_p0.9,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.88493449985981,dev,5,D,oracle_p0.9,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.17803500033915043,dev,5,D,oracle_p0.9,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.15803659986704588,dev,5,D,oracle_p0.9,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.08000050019472837,dev,5,D,oracle_p0.9,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07671850034967065,dev,5,D,oracle_p0.9,uninformative
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.3587322998791933,dev,5,D,oracle_p0.9,uninformative
+D4,B0,accept,no verification,code_remap,False,8.599832653999329e-06,dev,6,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,2.819239499978721,dev,6,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,False,0.1982942996546626,dev,6,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.1773331998847425,dev,6,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,False,0.0897694998420775,dev,6,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,False,0.06605789996683598,dev,6,C,oracle_p0.5,balanced
+D4,SemGuard,reject,"joint test: codes of trip_class look relabelled: in fare_amount, batch level 1->2, 2->1 behaves like the history level it maps to",code_remap,False,3.2508044000715017,dev,6,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,8.299946784973145e-06,dev,6,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8150590998120606,dev,6,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.18352359998971224,dev,6,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.17312559997662902,dev,6,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08426030026748776,dev,6,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.11142060020938516,dev,6,C,oracle_p0.75,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.40733120031654835,dev,6,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,8.299946784973145e-06,dev,6,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.938107400201261,dev,6,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.20463939988985658,dev,6,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.20199269987642765,dev,6,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.10295689990743995,dev,6,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.0984309003688395,dev,6,C,oracle_p0.9,balanced
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3703364999964833,dev,6,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,7.899943739175797e-06,dev,7,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.77984970016405,dev,7,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.12087550014257431,dev,7,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.15174190001562238,dev,7,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08052710024639964,dev,7,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06801130017265677,dev,7,C,oracle_p0.5,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,2.6522228000685573,dev,7,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,6.400048732757568e-06,dev,7,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8313748999498785,dev,7,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1383338002488017,dev,7,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.16990149999037385,dev,7,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.07143419981002808,dev,7,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07448090007528663,dev,7,C,oracle_p0.75,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.42233810015022755,dev,7,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,1.1499971151351929e-05,dev,7,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9228790998458862,dev,7,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15151119977235794,dev,7,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1761553999967873,dev,7,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08761310018599033,dev,7,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06576150003820658,dev,7,C,oracle_p0.9,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.3949655001051724,dev,7,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,6.6999346017837524e-06,dev,8,D,oracle_p0.5,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.915018799714744,dev,8,D,oracle_p0.5,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.14237960008904338,dev,8,D,oracle_p0.5,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1617374001070857,dev,8,D,oracle_p0.5,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.08477790001779795,dev,8,D,oracle_p0.5,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.0711727999150753,dev,8,D,oracle_p0.5,uninformative
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,2.9280697000212967,dev,8,D,oracle_p0.5,uninformative
+D4,B0,accept,no verification,code_remap,True,6.400048732757568e-06,dev,8,D,oracle_p0.75,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.2755852001719177,dev,8,D,oracle_p0.75,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1413889997638762,dev,8,D,oracle_p0.75,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18401640001684427,dev,8,D,oracle_p0.75,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.08215050026774406,dev,8,D,oracle_p0.75,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07325719995424151,dev,8,D,oracle_p0.75,uninformative
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,0.37431530002504587,dev,8,D,oracle_p0.75,uninformative
+D4,B0,accept,no verification,code_remap,True,9.400304406881332e-06,dev,8,D,oracle_p0.9,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.80619450006634,dev,8,D,oracle_p0.9,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.14429999981075525,dev,8,D,oracle_p0.9,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18079550005495548,dev,8,D,oracle_p0.9,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.08602060005068779,dev,8,D,oracle_p0.9,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07512000016868114,dev,8,D,oracle_p0.9,uninformative
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,0.34954029973596334,dev,8,D,oracle_p0.9,uninformative
+D4,B0,accept,no verification,code_remap,False,7.700175046920776e-06,dev,9,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,2.859756799880415,dev,9,C,oracle_p0.5,balanced
+D4,B2,reject,marginal shift in trip_class (PSI=4.614),code_remap,False,0.13785249972715974,dev,9,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.17275650007650256,dev,9,C,oracle_p0.5,balanced
+D4,B4,reject,expect_category_proportion: trip_class=1 (0.0% vs 50.1%),code_remap,False,0.08618020033463836,dev,9,C,oracle_p0.5,balanced
+D4,B5,reject,metamorphic relation failed: inverse_consistency,code_remap,False,0.07241119956597686,dev,9,C,oracle_p0.5,balanced
+D4,SemGuard,reject,metamorphic relation failed: inverse_consistency,code_remap,False,0.04267180012539029,dev,9,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,6.6999346017837524e-06,dev,9,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9614402996376157,dev,9,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.2693301001563668,dev,9,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.16538770031183958,dev,9,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08316210005432367,dev,9,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06999460002407432,dev,9,C,oracle_p0.75,balanced
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,3.0332813998684287,dev,9,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,8.699949830770493e-06,dev,9,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9700489002279937,dev,9,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1501826997846365,dev,9,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.17138499999418855,dev,9,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08837280003353953,dev,9,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06839519971981645,dev,9,C,oracle_p0.9,balanced
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,0.3487172001041472,dev,9,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,6.200280040502548e-06,dev,10,A,oracle_p0.5,informative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.7932373001240194,dev,10,A,oracle_p0.5,informative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15284710004925728,dev,10,A,oracle_p0.5,informative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.17845560004934669,dev,10,A,oracle_p0.5,informative
+D4,B4,accept,profile expectations met,code_remap,True,0.08334389980882406,dev,10,A,oracle_p0.5,informative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07517640013247728,dev,10,A,oracle_p0.5,informative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,2.9983648997731507,dev,10,A,oracle_p0.5,informative
+D4,B0,accept,no verification,code_remap,True,1.0400079190731049e-05,dev,10,A,oracle_p0.75,informative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.919649599585682,dev,10,A,oracle_p0.75,informative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1705522001720965,dev,10,A,oracle_p0.75,informative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18719419976696372,dev,10,A,oracle_p0.75,informative
+D4,B4,accept,profile expectations met,code_remap,True,0.09889679960906506,dev,10,A,oracle_p0.75,informative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07946620043367147,dev,10,A,oracle_p0.75,informative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3516232003457844,dev,10,A,oracle_p0.75,informative
+D4,B0,accept,no verification,code_remap,True,6.200280040502548e-06,dev,10,A,oracle_p0.9,informative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8442594003863633,dev,10,A,oracle_p0.9,informative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15870440006256104,dev,10,A,oracle_p0.9,informative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.21319829998537898,dev,10,A,oracle_p0.9,informative
+D4,B4,accept,profile expectations met,code_remap,True,0.08591699972748756,dev,10,A,oracle_p0.9,informative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.0840815999545157,dev,10,A,oracle_p0.9,informative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.42566709965467453,dev,10,A,oracle_p0.9,informative
+D4,B0,accept,no verification,code_remap,False,8.00006091594696e-06,dev,11,D,oracle_p0.5,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,2.8095535999163985,dev,11,D,oracle_p0.5,uninformative
+D4,B2,reject,marginal shift in payment_type (PSI=4.595),code_remap,False,0.16819180035963655,dev,11,D,oracle_p0.5,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.1849861997179687,dev,11,D,oracle_p0.5,uninformative
+D4,B4,reject,expect_category_proportion: payment_type=0 (80.6% vs 4.0%),code_remap,False,0.04526309994980693,dev,11,D,oracle_p0.5,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,False,0.07599009992554784,dev,11,D,oracle_p0.5,uninformative
+D4,SemGuard,reject,"joint test: codes of payment_type look relabelled: in tip_amount, batch level 0->1, 1->0 behaves like the history level it maps to",code_remap,False,3.1225413996726274,dev,11,D,oracle_p0.5,uninformative
+D4,B0,accept,no verification,code_remap,True,7.0999376475811005e-06,dev,11,D,oracle_p0.75,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.917291000019759,dev,11,D,oracle_p0.75,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16788369975984097,dev,11,D,oracle_p0.75,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18848219979554415,dev,11,D,oracle_p0.75,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.1049608001485467,dev,11,D,oracle_p0.75,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.10440530022606254,dev,11,D,oracle_p0.75,uninformative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3623723997734487,dev,11,D,oracle_p0.75,uninformative
+D4,B0,accept,no verification,code_remap,True,7.799826562404633e-06,dev,11,D,oracle_p0.9,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.920479599852115,dev,11,D,oracle_p0.9,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.17778330016881227,dev,11,D,oracle_p0.9,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.25880290009081364,dev,11,D,oracle_p0.9,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.13420509966090322,dev,11,D,oracle_p0.9,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.09128659963607788,dev,11,D,oracle_p0.9,uninformative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3576243999414146,dev,11,D,oracle_p0.9,uninformative
+D4,B0,accept,no verification,code_remap,False,8.100178092718124e-06,dev,12,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,3.059539099689573,dev,12,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,False,0.15258480003103614,dev,12,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.16257619997486472,dev,12,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,False,0.0700004999525845,dev,12,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,False,0.07336030015721917,dev,12,C,oracle_p0.5,balanced
+D4,SemGuard,reject,"joint test: codes of trip_class look relabelled: in fare_amount, batch level 1->2, 2->1 behaves like the history level it maps to",code_remap,False,3.2352971001528203,dev,12,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,7.199589163064957e-06,dev,12,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.935104699805379,dev,12,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1544552999548614,dev,12,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1781965997070074,dev,12,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.07448319997638464,dev,12,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07725059986114502,dev,12,C,oracle_p0.75,balanced
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,0.362094399984926,dev,12,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,6.299931555986404e-06,dev,12,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.05382650019601,dev,12,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.14910890022292733,dev,12,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.19579269969835877,dev,12,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08129879971966147,dev,12,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07308659981936216,dev,12,C,oracle_p0.9,balanced
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,0.3343234001658857,dev,12,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,7.300172001123428e-06,dev,13,A,oracle_p0.5,informative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.0952300000935793,dev,13,A,oracle_p0.5,informative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15445119980722666,dev,13,A,oracle_p0.5,informative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1863702000118792,dev,13,A,oracle_p0.5,informative
+D4,B4,accept,profile expectations met,code_remap,True,0.0831623999401927,dev,13,A,oracle_p0.5,informative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.08337639970704913,dev,13,A,oracle_p0.5,informative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,2.6640264000743628,dev,13,A,oracle_p0.5,informative
+D4,B0,accept,no verification,code_remap,True,5.700159817934036e-06,dev,13,A,oracle_p0.75,informative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8921395000070333,dev,13,A,oracle_p0.75,informative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16583970002830029,dev,13,A,oracle_p0.75,informative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.19544710032641888,dev,13,A,oracle_p0.75,informative
+D4,B4,accept,profile expectations met,code_remap,True,0.07829820038750768,dev,13,A,oracle_p0.75,informative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06837709993124008,dev,13,A,oracle_p0.75,informative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3327422998845577,dev,13,A,oracle_p0.75,informative
+D4,B0,accept,no verification,code_remap,True,8.200295269489288e-06,dev,13,A,oracle_p0.9,informative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.900771299842745,dev,13,A,oracle_p0.9,informative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.232398500200361,dev,13,A,oracle_p0.9,informative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.24867110000923276,dev,13,A,oracle_p0.9,informative
+D4,B4,accept,profile expectations met,code_remap,True,0.0799980997107923,dev,13,A,oracle_p0.9,informative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06636599963530898,dev,13,A,oracle_p0.9,informative
+D4,SemGuard,accept,71 invariants and 5 joint pairs hold,code_remap,True,0.3518946999683976,dev,13,A,oracle_p0.9,informative
+D4,B0,accept,no verification,code_remap,True,7.200054824352264e-06,dev,14,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9130552001297474,dev,14,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1397061999887228,dev,14,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.17633179994300008,dev,14,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08131460007280111,dev,14,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.058896899688988924,dev,14,C,oracle_p0.5,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,2.4623524001799524,dev,14,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,7.3998235166072845e-06,dev,14,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8989985999651253,dev,14,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.13818920031189919,dev,14,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18553070025518537,dev,14,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08563089976087213,dev,14,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07938440004363656,dev,14,C,oracle_p0.75,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.40056260023266077,dev,14,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,8.299946784973145e-06,dev,14,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.1516776997596025,dev,14,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15185509994626045,dev,14,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.16563719976693392,dev,14,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.0897983000613749,dev,14,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.08184040011838078,dev,14,C,oracle_p0.9,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.35908460011705756,dev,14,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,1.2299977242946625e-05,dev,15,D,oracle_p0.5,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.928425199817866,dev,15,D,oracle_p0.5,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.13834700034931302,dev,15,D,oracle_p0.5,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.16761469980701804,dev,15,D,oracle_p0.5,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.07406200002878904,dev,15,D,oracle_p0.5,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06468240031972528,dev,15,D,oracle_p0.5,uninformative
+D4,SemGuard,accept,73 invariants and 5 joint pairs hold,code_remap,True,2.879213700070977,dev,15,D,oracle_p0.5,uninformative
+D4,B0,accept,no verification,code_remap,True,7.400289177894592e-06,dev,15,D,oracle_p0.75,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9983882000669837,dev,15,D,oracle_p0.75,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16041330015286803,dev,15,D,oracle_p0.75,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.21013709995895624,dev,15,D,oracle_p0.75,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.109169099945575,dev,15,D,oracle_p0.75,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07762319967150688,dev,15,D,oracle_p0.75,uninformative
+D4,SemGuard,accept,73 invariants and 5 joint pairs hold,code_remap,True,0.381213900167495,dev,15,D,oracle_p0.75,uninformative
+D4,B0,accept,no verification,code_remap,True,7.6000578701496124e-06,dev,15,D,oracle_p0.9,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.262921799905598,dev,15,D,oracle_p0.9,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.15907560009509325,dev,15,D,oracle_p0.9,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1808051997795701,dev,15,D,oracle_p0.9,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.09851839998736978,dev,15,D,oracle_p0.9,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.08552559977397323,dev,15,D,oracle_p0.9,uninformative
+D4,SemGuard,accept,73 invariants and 5 joint pairs hold,code_remap,True,0.3723391001112759,dev,15,D,oracle_p0.9,uninformative
+D4,B0,accept,no verification,code_remap,True,7.899943739175797e-06,dev,16,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.9201118000783026,dev,16,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.158500200137496,dev,16,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.20612380001693964,dev,16,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.09183889999985695,dev,16,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07252960000187159,dev,16,C,oracle_p0.5,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,2.7061783000826836,dev,16,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,6.5998174250125885e-06,dev,16,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8760891002602875,dev,16,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.142955900169909,dev,16,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1884281998500228,dev,16,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08253249991685152,dev,16,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.08259869972243905,dev,16,C,oracle_p0.75,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.31486660009250045,dev,16,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,6.400048732757568e-06,dev,16,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.201257800217718,dev,16,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.1416155002079904,dev,16,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1686030002310872,dev,16,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08790619997307658,dev,16,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07263860013335943,dev,16,C,oracle_p0.9,balanced
+D4,SemGuard,accept,72 invariants and 5 joint pairs hold,code_remap,True,0.3607630003243685,dev,16,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,True,7.0999376475811005e-06,dev,17,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8204161999747157,dev,17,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16475590039044619,dev,17,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.17327689984813333,dev,17,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08532659988850355,dev,17,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.06512919999659061,dev,17,C,oracle_p0.5,balanced
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,2.6576204001903534,dev,17,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,7.799826562404633e-06,dev,17,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.8098086998797953,dev,17,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.14551840024068952,dev,17,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18246230017393827,dev,17,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.09070160007104278,dev,17,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07413659989833832,dev,17,C,oracle_p0.75,balanced
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,0.35258010029792786,dev,17,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,7.200054824352264e-06,dev,17,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.1079474999569356,dev,17,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.13801039988175035,dev,17,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1602504001930356,dev,17,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.08787159994244576,dev,17,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07282309979200363,dev,17,C,oracle_p0.9,balanced
+D4,SemGuard,accept,70 invariants and 5 joint pairs hold,code_remap,True,0.34012609999626875,dev,17,C,oracle_p0.9,balanced
+D4,B0,accept,no verification,code_remap,False,7.300172001123428e-06,dev,18,D,oracle_p0.5,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,2.8019610000774264,dev,18,D,oracle_p0.5,uninformative
+D4,B2,reject,marginal shift in payment_type (PSI=4.583),code_remap,False,0.1371642998419702,dev,18,D,oracle_p0.5,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.19807879999279976,dev,18,D,oracle_p0.5,uninformative
+D4,B4,reject,expect_category_proportion: payment_type=0 (80.1% vs 4.0%),code_remap,False,0.047826099675148726,dev,18,D,oracle_p0.5,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,False,0.08021689997985959,dev,18,D,oracle_p0.5,uninformative
+D4,SemGuard,reject,"joint test: codes of payment_type look relabelled: in tip_amount, batch level 0->1, 1->0 behaves like the history level it maps to",code_remap,False,2.6327888001687825,dev,18,D,oracle_p0.5,uninformative
+D4,B0,accept,no verification,code_remap,True,7.200054824352264e-06,dev,18,D,oracle_p0.75,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.884431099984795,dev,18,D,oracle_p0.75,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.13659670017659664,dev,18,D,oracle_p0.75,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.1747999000363052,dev,18,D,oracle_p0.75,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.09475779999047518,dev,18,D,oracle_p0.75,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.08821049984544516,dev,18,D,oracle_p0.75,uninformative
+D4,SemGuard,accept,74 invariants and 4 joint pairs hold,code_remap,True,0.3811932997778058,dev,18,D,oracle_p0.75,uninformative
+D4,B0,accept,no verification,code_remap,True,7.700175046920776e-06,dev,18,D,oracle_p0.9,uninformative
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.368137000128627,dev,18,D,oracle_p0.9,uninformative
+D4,B2,accept,marginals consistent with history,code_remap,True,0.14357740012928843,dev,18,D,oracle_p0.9,uninformative
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.18337689992040396,dev,18,D,oracle_p0.9,uninformative
+D4,B4,accept,profile expectations met,code_remap,True,0.08369349967688322,dev,18,D,oracle_p0.9,uninformative
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.07081679999828339,dev,18,D,oracle_p0.9,uninformative
+D4,SemGuard,accept,74 invariants and 4 joint pairs hold,code_remap,True,0.36362450011074543,dev,18,D,oracle_p0.9,uninformative
+D4,B0,accept,no verification,code_remap,False,8.90018418431282e-06,dev,19,C,oracle_p0.5,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,False,2.8975545996800065,dev,19,C,oracle_p0.5,balanced
+D4,B2,accept,marginals consistent with history,code_remap,False,0.1604235996492207,dev,19,C,oracle_p0.5,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,False,0.16307360026985407,dev,19,C,oracle_p0.5,balanced
+D4,B4,accept,profile expectations met,code_remap,False,0.07242410024628043,dev,19,C,oracle_p0.5,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,False,0.06264650030061603,dev,19,C,oracle_p0.5,balanced
+D4,SemGuard,reject,"joint test: codes of trip_class look relabelled: in fare_amount, batch level 1->2, 2->1 behaves like the history level it maps to",code_remap,False,3.6018409999087453,dev,19,C,oracle_p0.5,balanced
+D4,B0,accept,no verification,code_remap,True,5.600042641162872e-06,dev,19,C,oracle_p0.75,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,3.214272600132972,dev,19,C,oracle_p0.75,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.16587910009548068,dev,19,C,oracle_p0.75,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.20158899994567037,dev,19,C,oracle_p0.75,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.09282650006935,dev,19,C,oracle_p0.75,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.0717102000489831,dev,19,C,oracle_p0.75,balanced
+D4,SemGuard,accept,69 invariants and 5 joint pairs hold,code_remap,True,0.3388982000760734,dev,19,C,oracle_p0.75,balanced
+D4,B0,accept,no verification,code_remap,True,6.00004568696022e-06,dev,19,C,oracle_p0.9,balanced
+D4,B1,accept,"schema, sandbox and sample checks passed",code_remap,True,2.6781761003658175,dev,19,C,oracle_p0.9,balanced
+D4,B2,accept,marginals consistent with history,code_remap,True,0.11425630003213882,dev,19,C,oracle_p0.9,balanced
+D4,B3,accept,within historical ranges and domains,code_remap,True,0.12041050009429455,dev,19,C,oracle_p0.9,balanced
+D4,B4,accept,profile expectations met,code_remap,True,0.04507370013743639,dev,19,C,oracle_p0.9,balanced
+D4,B5,accept,well-formed; metamorphic relations hold,code_remap,True,0.035937899723649025,dev,19,C,oracle_p0.9,balanced
+D4,SemGuard,accept,69 invariants and 5 joint pairs hold,code_remap,True,0.2603879999369383,dev,19,C,oracle_p0.9,balanced

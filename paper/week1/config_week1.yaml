@@ -1,0 +1,30 @@
+# ONE place for all seeds and thresholds. Tune on the DEV split only (Week 3), then freeze.
+seed: 42
+paths:
+  taxi_parquet: data/taxi_sample.parquet
+  tpch_orders_parquet: data/tpch_orders_sample.parquet
+sample:
+  n_rows: 20000
+  taxi_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet
+instance:
+  batch_size: 2000
+  n_history: 4
+b1:                       # DriftMender-style: schema diff + sandbox + small sample
+  sample_rows: 100
+  range_slack: 10.0       # "loose" range check = history range widened by 10x its span
+  max_null_increase: 0.05
+  sandbox_timeout: 30
+b2:                       # marginal statistics only (KS + PSI)
+  ks_stat_threshold: 0.20
+  ks_alpha: 0.01
+  psi_reject: 0.25
+  psi_escalate: 0.10
+  n_bins: 10
+miner:
+  range_slack: 0.05
+  max_violation_rate: 0.005
+  ordering_min_support: 0.999
+  ordering_min_strict: 0.5
+  arithmetic_coef_tol: 0.05
+  arithmetic_resid_q: 0.99       # tolerance learned from the 99th percentile of residuals
+  arithmetic_min_support: 0.70   # real taxi totals follow the identity on ~74% of rows (source data quirk)

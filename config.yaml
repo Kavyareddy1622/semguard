@@ -1,0 +1,69 @@
+# ONE place for all seeds and thresholds. Tune on the DEV split only (Week 3), then freeze.
+seed: 42
+paths:
+  taxi_parquet: data/taxi_sample.parquet
+  tpch_orders_parquet: data/tpch_orders_sample.parquet
+sample:
+  n_rows: 20000
+  taxi_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet
+instance:
+  batch_size: 2000
+  n_history: 4
+b1:                       # DriftMender-style: schema diff + sandbox + small sample
+  sample_rows: 100
+  range_slack: 10.0       # "loose" range check = history range widened by 10x its span
+  max_null_increase: 0.05
+  sandbox_timeout: 30
+b2:                       # marginal statistics only (KS + PSI)
+  ks_stat_threshold: 0.20
+  ks_alpha: 0.01
+  psi_reject: 0.25
+  psi_escalate: 0.10
+  n_bins: 10
+  max_discrete: 30
+b4:
+  max_discrete: 30
+  cat_z: 4.0
+  cat_floor: 0.01
+miner:
+  scale_rel_tol: 0.25     # band 
+  
+  range_slack: 0.05
+  max_violation_rate: 0.005
+  ordering_min_support: 0.999
+  ordering_min_strict: 0.5
+  arithmetic_coef_tol: 0.05
+  arithmetic_resid_q: 0.99       # tolerance learned from the 99th percentile of residuals
+  fd_min_conf: 0.97
+  fd_min_gain: 0.05
+  rank_min_abs: 0.40
+  rank_min_tol: 0.10
+  arithmetic_min_support: 0.70   # real taxi totals follow the identity on ~74% of rows (source data quirk)
+joint:                    # joint category-numeric test (SemGuard)
+  max_levels: 20
+  min_level_n: 50
+  tau: 0.10               # monitor a (category, numeric) pair only if eta^2 >= tau
+  alpha: 0.01             # Holm-adjusted significance
+  delta: 0.30             # minimum effect size: Wasserstein distance / std of the numeric column
+  perm_delta: 0.25        # minimum per-level gain of the best relabelling over the identity
+semguard:
+  use_metamorphic: true
+b3:
+  range_slack: 0.05
+  max_outside: 0.005
+  max_unseen: 0.005
+  max_domain: 30
+b4:
+  mean_z: 4.0
+  std_factor: 1.5
+  null_slack: 0.02
+grid:
+  dev_seed_start: 0
+  test_seed_start: 1000
+  proposer_ps: [0.5, 0.75, 0.9]
+llm:
+  model: "qwen2.5-coder:3b"
+  host: "http://localhost:11434"
+  cache_dir: cache/llm
+  temperature: 0
+  seed: 42

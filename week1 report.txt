@@ -1,0 +1,13 @@
+Week 1 is complete: pytest is green, the miner is stable on real data, and the arithmetic rule is now mined on every split. Here's what to record, and a one-command way to do it.
+
+What to keep
+Record	Why you need it	File
+Environment: Python, library versions, OS, CPU, RAM	Reproducibility section; a reviewer or examiner can rerun it	paper/week1/environment.txt
+pytest output (23 passed)	Proof the code works	paper/week1/pytest.txt
+week1_demo.py output	Your Dec 3 gate evidence, and the first B0/B1/B2 result	paper/week1/demo.txt
+check_real_data.py output	Real-data validation: 0 ground-truth failures, 0 false alarms, D1/D2 20/20, D3 0/20	paper/week1/check_real_data.txt
+print_invariants.py output	The mined invariants, for the paper's method section	paper/week1/invariants.txt
+diagnose_arithmetic.py and debug_arithmetic.py output	Evidence for the 74% finding and the stability check	paper/week1/arithmetic_diagnosis.txt
+Ollama timing (seconds_per_repair.md)	Needed to plan the LLM run; fill in CPU and RAM	paper/seconds_per_repair.md
+config.yaml as used	The exact thresholds behind these numbers	Committed in git
+Findings log	The decisions and surprises, in your own words	paper/findings_log.md
