@@ -1,4 +1,4 @@
-"""WEEK 3: tune thresholds on the DEVELOPMENT split only. Every gate is tuned by the SAME rule, so no baseline is a straw man.
+﻿"""WEEK 3: tune thresholds on the DEVELOPMENT split only. Every gate is tuned by the SAME rule, so no baseline is a straw man.
 
 Rule: for each parameter, evaluate a few values with all other parameters at their defaults ("one-at-a-time sensitivity").
   block = P(gate blocks a CORRECT repair), measured on scenarios D1-D7      (D8 has a poisoned history by design)
@@ -7,9 +7,10 @@ Choose the value with the lowest leak among those with block <= budget (default 
 otherwise the default is kept (do not tune on noise). Then apply all chosen values together, verify the combination, and check the
 result on HELD-OUT development seeds. Nothing here touches the test split.
 
+  python scripts/tune_thresholds.py --quick --n 8 --n-holdout 8 --workers 4     # leaner; progress is checkpointed, so it can be stopped and restarted
   python scripts/tune_thresholds.py --n 12 --workers 4 --gates SemGuard B2 B3 B4
 Outputs: results/tuning_sensitivity.csv, results/tuned_thresholds.yaml, results/tuning_holdout.csv"""
-import argparse, copy, sys, time
+import argparse, copy, hashlib, json, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -20,6 +21,7 @@ from proposers.oracle import OracleProposer
 from scenarios.data_loading import load_taxi
 from scenarios.generators import ALL_SCENARIOS, build_instance
 from gates import make_gates
+from harness.safeio import append_csv_safe, read_csv_safe
 
 # (gate, config section, key, candidate values). B1 is not tuned: it is sandbox-bound (3 s per decision) and already blocks 0% of correct repairs.
 SPECS = [
@@ -35,6 +37,11 @@ SPECS = [
     ("B4", "b4", "mean_z", [3.0, 4.0, 6.0, 8.0]), ("B4", "b4", "std_factor", [1.25, 1.5, 2.0, 3.0]),
     ("B4", "b4", "cat_z", [3.0, 4.0, 6.0]), ("B4", "b4", "cat_floor", [0.005, 0.01, 0.03]),
 ]
+# --quick keeps the parameters that matter most. Dropped: perm_delta, fd_min_conf, arithmetic_min_support (only ONE arithmetic rule and no FD is mined),
+# stability_train_frac and use_stability (covered by the ablation). SemGuard dominates the cost: every miner value re-mines the history.
+QUICK = {("joint", "alpha"), ("joint", "delta"), ("joint", "tau"), ("miner", "range_slack"), ("miner", "scale_rel_tol"), ("miner", "rank_min_tol"),
+         ("semguard", "history_max_q90_ratio"), ("b2", "ks_stat_threshold"), ("b2", "psi_reject"), ("b3", "max_outside"), ("b3", "range_slack"),
+         ("b4", "mean_z"), ("b4", "std_factor")}
 _BASE = None
 
 
@@ -60,18 +67,33 @@ def eval_instance(args):
     return out
 
 
-def run_plan(plan, scenarios, seeds, cfg, workers):
-    tasks = [(s, sd, plan, cfg) for s in scenarios for sd in seeds]
-    rows, t0 = [], time.time()
+def run_plan(plan, scenarios, seeds, cfg, workers, ckpt=None):
+    """Evaluate `plan` on every (scenario, seed). With `ckpt`, finished instances are appended to a CSV as they complete and skipped on a restart."""
+    sig = hashlib.md5(json.dumps([[l, g, sorted((f"{a}.{b}", str(v)) for (a, b), v in o.items())] for l, g, o in plan]).encode()).hexdigest()[:12]   # configurations only; (scenario, seed) are the row keys
+    rows, done = [], set()
+    if ckpt and Path(ckpt).exists():
+        prior = read_csv_safe(ckpt); prior = prior[prior.sig == sig]
+        done = set(zip(prior.scenario, prior.seed)); rows = prior.drop(columns="sig").to_dict("records")
+        if done:
+            print(f"    resuming: {len(done)} instances already finished", flush=True)
+    tasks = [(s, sd, plan, cfg) for s in scenarios for sd in seeds if (s, sd) not in done]
+    t0 = time.time()
+
+    def collect(k, r):
+        rows.extend(r)
+        if ckpt:
+            append_csv_safe(pd.DataFrame(r).assign(sig=sig), ckpt)
+        if k % 5 == 0 or k == len(tasks):
+            el = time.time() - t0
+            print(f"    {k}/{len(tasks)} instances ({el:.0f}s elapsed, about {el / k * (len(tasks) - k):.0f}s left)", flush=True)
+
     if workers > 1:
         with ProcessPoolExecutor(workers) as ex:
             for k, r in enumerate(ex.map(eval_instance, tasks), 1):
-                rows += r
-                if k % 10 == 0: print(f"    {k}/{len(tasks)} instances ({time.time() - t0:.0f}s)", flush=True)
+                collect(k, r)
     else:
         for k, t in enumerate(tasks, 1):
-            rows += eval_instance(t)
-            if k % 10 == 0: print(f"    {k}/{len(tasks)} instances ({time.time() - t0:.0f}s)", flush=True)
+            collect(k, eval_instance(t))
     return pd.DataFrame(rows)
 
 
@@ -93,11 +115,18 @@ def main():
     ap.add_argument("--gates", nargs="+", default=["SemGuard", "B2", "B3", "B4"])
     ap.add_argument("--budget", type=float, default=0.05, help="maximum allowed block rate on correct repairs (D1-D7)")
     ap.add_argument("--min-gain", type=float, default=0.01, help="minimum leak improvement needed to move away from the default")
+    ap.add_argument("--quick", action="store_true", help="tune only the parameters that matter most (about 40 percent of the full cost)")
+    ap.add_argument("--fresh", action="store_true", help="ignore and delete earlier checkpoints")
     a = ap.parse_args()
     cfg = load_config()
     assert a.seed_start >= cfg["grid"]["dev_seed_start"] and a.holdout_start + a.n_holdout <= cfg["grid"]["test_seed_start"], "tuning must stay in the dev split"
     seeds, hold = range(a.seed_start, a.seed_start + a.n), range(a.holdout_start, a.holdout_start + a.n_holdout)
-    specs = [s for s in SPECS if s[0] in a.gates]
+    specs = [s for s in SPECS if s[0] in a.gates and (not a.quick or (s[1], s[2]) in QUICK)]
+    out_dir = ROOT / "results"; out_dir.mkdir(exist_ok=True)
+    ck = {k: out_dir / f"tuning_ckpt_{k}.csv" for k in ("phase1", "phase2", "phase3")}
+    if a.fresh:
+        for f in ck.values():
+            f.unlink(missing_ok=True)
     # ---- phase 1: one-at-a-time sensitivity
     plan = [(f"{g}|default", g, {}) for g in a.gates]
     for g, sec, key, vals in specs:
@@ -105,7 +134,7 @@ def main():
             if v != cfg[sec][key]:
                 plan.append((f"{g}|{sec}.{key}={v}", g, {(sec, key): v}))
     print(f"Phase 1: {len(plan)} configurations x {len(ALL_SCENARIOS) * a.n} instances (dev seeds {seeds.start}-{seeds.stop - 1})", flush=True)
-    m1 = metrics(run_plan(plan, ALL_SCENARIOS, seeds, cfg, a.workers))
+    m1 = metrics(run_plan(plan, ALL_SCENARIOS, seeds, cfg, a.workers, ck["phase1"]))
     # ---- choose per parameter
     chosen, rows = {g: {} for g in a.gates}, []
     for g, sec, key, vals in specs:
@@ -126,7 +155,7 @@ def main():
         if move:
             chosen[g][(sec, key)] = best["value"]
         rows += cand
-    sens = pd.DataFrame(rows); out_dir = ROOT / "results"; out_dir.mkdir(exist_ok=True); sens.to_csv(out_dir / "tuning_sensitivity.csv", index=False)
+    sens = pd.DataFrame(rows); sens.to_csv(out_dir / "tuning_sensitivity.csv", index=False)
     pd.set_option("display.width", 200)
     print("\n== Phase 1: sensitivity (block = correct repairs blocked, leak = wrong repairs accepted) ==")
     print(sens.assign(value=sens.value.astype(str)).round(3).to_string(index=False))
@@ -135,7 +164,7 @@ def main():
     adopted = {g: {} for g in a.gates}
     if plan2:
         print("\nPhase 2: verifying combined configurations", flush=True)
-        m2 = metrics(run_plan(plan2, ALL_SCENARIOS, seeds, cfg, a.workers))
+        m2 = metrics(run_plan(plan2, ALL_SCENARIOS, seeds, cfg, a.workers, ck["phase2"]))
         for g, ch in chosen.items():
             if not ch:
                 continue
@@ -152,7 +181,7 @@ def main():
     # ---- phase 3: held-out development seeds
     plan3 = [(f"{g}|default", g, {}) for g in a.gates] + [(f"{g}|tuned", g, dict(ov)) for g, ov in adopted.items() if ov]
     print(f"\nPhase 3: held-out dev seeds {hold.start}-{hold.stop - 1}", flush=True)
-    m3 = metrics(run_plan(plan3, ALL_SCENARIOS, hold, cfg, a.workers)); m3.to_csv(out_dir / "tuning_holdout.csv")
+    m3 = metrics(run_plan(plan3, ALL_SCENARIOS, hold, cfg, a.workers, ck["phase3"])); m3.to_csv(out_dir / "tuning_holdout.csv")
     print("\n== Held-out check (default vs tuned) =="); print(m3[["gate", "block", "leak", "block_D8", "n"]].round(3).to_string())
     for g, ov in adopted.items():                           # never keep a tuned config that is worse on held-out data
         if ov and f"{g}|tuned" in m3.index:

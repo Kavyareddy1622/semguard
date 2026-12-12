@@ -12,6 +12,7 @@ from scenarios.data_loading import load_taxi
 from scenarios.generators import build_instance
 from proposers.oracle import OracleProposer
 from gates import make_gates
+from harness.safeio import append_csv_safe, read_csv_safe
 
 _BASE = None
 
@@ -59,7 +60,7 @@ def run_grid(scenarios, n_per_scenario, split="dev", gate_names=None, ps=None, w
     if out is not None:
         out.parent.mkdir(parents=True, exist_ok=True)
         if out.exists() and resume:
-            prior = pd.read_csv(out)
+            prior = read_csv_safe(out)
             done = set(zip(prior.scenario, prior.seed))
             skipped = len(tasks)
             tasks = [t for t in tasks if (t[0], t[1]) not in done]
@@ -70,8 +71,8 @@ def run_grid(scenarios, n_per_scenario, split="dev", gate_names=None, ps=None, w
 
     def flush():
         if out is not None and buf:
-            pd.DataFrame(buf).to_csv(out, mode="a", header=not out.exists(), index=False)
-            buf.clear()
+            if append_csv_safe(pd.DataFrame(buf), out):          # on a persistent lock the buffer is kept and retried at the next flush
+                buf.clear()
 
     def collect(k, res):
         r, err = res
@@ -93,6 +94,6 @@ def run_grid(scenarios, n_per_scenario, split="dev", gate_names=None, ps=None, w
     flush()
     if not rows and tasks:
         raise RuntimeError("every task failed; first error: " + (failures[0] if failures else "unknown"))
-    df = pd.read_csv(out) if out is not None and out.exists() else pd.DataFrame(rows)
+    df = read_csv_safe(out) if out is not None and out.exists() else pd.DataFrame(rows)
     df.attrs["failures"] = failures
     return df

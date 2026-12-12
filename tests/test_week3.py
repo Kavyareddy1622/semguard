@@ -81,3 +81,20 @@ def test_tuner_only_references_existing_config_keys():
 def test_generator_validation_script_passes():
     r = subprocess.run([sys.executable, "scripts/validate_generators.py", "--n", "3"], cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-800:] + r.stderr[-400:]
+
+
+def test_csv_append_survives_a_temporary_windows_file_lock(tmp_path, monkeypatch):
+    from harness import safeio
+    calls = {"n": 0}; real = pd.DataFrame.to_csv
+    def flaky(self, *a, **k):
+        calls["n"] += 1
+        if calls["n"] <= 3:
+            raise PermissionError("[Errno 13] Permission denied")          # what antivirus scanning does on Windows
+        return real(self, *a, **k)
+    monkeypatch.setattr(pd.DataFrame, "to_csv", flaky); monkeypatch.setattr(safeio.time, "sleep", lambda s: None)
+    f = tmp_path / "x.csv"
+    assert safeio.append_csv_safe(pd.DataFrame({"a": [1, 2]}), f) is True and calls["n"] == 4
+    assert safeio.append_csv_safe(pd.DataFrame({"a": [3]}), f) is True
+    assert list(safeio.read_csv_safe(f).a) == [1, 2, 3]
+    calls["n"] = -10**6                                                       # a lock that never clears must not raise
+    assert safeio.append_csv_safe(pd.DataFrame({"a": [9]}), tmp_path / "y.csv", tries=3) is False
