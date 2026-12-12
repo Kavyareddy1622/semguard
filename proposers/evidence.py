@@ -27,6 +27,13 @@ def describe_drift(inst, cfg=None, max_items: int = 8) -> str:
             best = min(range(24), key=tv)
             if best != 0 and tv(0) > 0.1 and tv(best) < 0.7 * tv(0):
                 lines.append(f"- column '{c}': hour-of-day profile looks shifted by about {best if best <= 12 else best - 24:+d} hours relative to history")
+    for c in H.columns:                                                   # a few repeated values that never occur in clean history
+        if H[c].dtype.kind in "fi" and D[c].dtype.kind in "fi":
+            d, lo, hi = D[c].dropna(), H[c].min(), H[c].max()
+            odd = d[(d < lo) | (d > hi)]
+            if len(d) and 0.005 < len(odd) / len(d) and odd.nunique() <= 3:
+                v = odd.value_counts().index[0]
+                lines.append(f"- column '{c}': the value {v:g} appears in {len(odd) / len(d):.1%} of rows but never occurs in clean history (possible placeholder value)")
     invs, joint = get_models(inst.history, cfg)
     for inv, res in sorted(violations(invs, D), key=lambda t: -t[1].rate)[:max_items]:
         lines.append(f"- violated rule from clean history: {res.message}")

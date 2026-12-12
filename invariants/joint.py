@@ -54,7 +54,8 @@ class JointTest:
         already fails on the later half (a past silent drift or a regime change would otherwise poison the baseline)."""
         jt = cls._fit_raw(history, cfg)
         if stability and len(history) >= 2:
-            k = (len(history) + 1) // 2
+            frac = (cfg or load_config())["miner"].get("stability_train_frac", 0.5)
+            k = max(1, min(len(history) - 1, int(round(frac * len(history)))))
             early = cls._fit_raw(history[:k], cfg)
             unstable = {(f.cat, f.num) for b in history[k:] for f in early.check(b)}
             jt.pairs = [p for p in jt.pairs if p not in unstable and p in early.pairs]

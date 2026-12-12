@@ -1,7 +1,7 @@
-"""WEEK 2 GATE (Dec 10): run >=4 scenarios against >=4 gates and write results.csv.
-  python scripts/run_grid.py                       # all 8 scenarios, 7 gates, 20 seeds, dev split
-  python scripts/run_grid.py --n 5 --workers 4     # quick, parallel
-  python scripts/run_grid.py --split test --n 200  # (Week 4, after thresholds are frozen)"""
+"""Experiment grid. Results are written to the CSV as they arrive, so a crash never loses the run; add --resume to continue.
+  python scripts/run_grid.py                                    # dev split, all 8 scenarios, 7 gates, 20 seeds
+  python scripts/run_grid.py --split test --n 200 --workers 4   # the final test run (seeds from 1000); start AFTER thresholds are frozen
+  python scripts/run_grid.py --split test --n 200 --workers 4 --resume --out results/results_test.csv"""
 import argparse, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -17,13 +17,14 @@ if __name__ == "__main__":
     ap.add_argument("--gates", nargs="+", default=list(GATE_CLASSES))
     ap.add_argument("--n", type=int, default=20, help="instances per scenario")
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
+    ap.add_argument("--seed-start", type=int, default=None, help="override the first seed of the split")
     ap.add_argument("--workers", type=int, default=1)
-    ap.add_argument("--out", default="results/results.csv")
+    ap.add_argument("--resume", action="store_true", help="skip instances already present in --out")
+    ap.add_argument("--out", default=None, help="default: results/results.csv (dev) or results/results_test.csv (test)")
     a = ap.parse_args()
-    df = run_grid(a.scenarios, a.n, a.split, a.gates, workers=a.workers)
-    out = ROOT / a.out; out.parent.mkdir(parents=True, exist_ok=True); df.to_csv(out, index=False)
+    out = ROOT / (a.out or ("results/results.csv" if a.split == "dev" else "results/results_test.csv"))
+    df = run_grid(a.scenarios, a.n, a.split, a.gates, workers=a.workers, out_path=out, resume=a.resume, seed_start=a.seed_start)
     print(f"\nWrote {out} ({len(df)} rows)")
     if df.attrs.get("failures"):
         print(f"WARNING: {len(df.attrs['failures'])} task(s) failed and are MISSING from the results, e.g. {df.attrs['failures'][0]}")
-    print()
-    print(summarize(df, by=("gate",)).round(3).to_string(index=False))
+    print(); print(summarize(df, by=("gate",)).round(3).to_string(index=False))

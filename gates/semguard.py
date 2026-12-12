@@ -6,6 +6,7 @@ from harness.templates import apply_repair
 from invariants.cache import get_models
 from invariants.miner import violations
 from gates.metamorphic import run_metamorphic
+from invariants.health import history_inconsistent
 
 
 def failing_rows(inv, df, n: int = 3) -> list[dict]:
@@ -18,11 +19,21 @@ def failing_rows(inv, df, n: int = 3) -> list[dict]:
 
 
 class SemGuardGate(Gate):
-    def __init__(self, cfg=None, families=None, use_joint=True, use_metamorphic=True, use_stability=True, name="SemGuard"):
+    def __init__(self, cfg=None, families=None, use_joint=True, use_metamorphic=None, use_stability=None, use_history_health=None, name="SemGuard"):
         self.cfg = cfg or load_config()
+        sg = self.cfg.get("semguard", {})
+        use_metamorphic = sg.get("use_metamorphic", True) if use_metamorphic is None else use_metamorphic
+        use_stability = sg.get("use_stability", True) if use_stability is None else use_stability
+        self.use_health = sg.get("history_health", True) if use_history_health is None else use_history_health
+        self.max_ratio = float(sg.get("history_max_q90_ratio", 10.0))
         self.families, self.use_joint, self.use_meta, self.use_stab, self.name = families, use_joint, use_metamorphic, use_stability, name
 
     def decide(self, repair, drifted_df, history):
+        if self.use_health:                                       # a contaminated history cannot justify any repair: escalate to a human
+            bad, col, ratio = history_inconsistent(history, self.max_ratio)
+            if bad:
+                return Decision("escalate", f"history unreliable: batch scale of {col} varies {ratio:.3g}x",
+                                {"history_health": True, "column": col, "ratio": round(ratio, 3), "threshold": self.max_ratio})
         try:
             out = apply_repair(drifted_df, repair)
         except Exception as e:

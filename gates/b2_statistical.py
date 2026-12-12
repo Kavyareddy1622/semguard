@@ -22,6 +22,7 @@ class B2Statistical(Gate):
 
     def __init__(self, cfg=None):
         self.c = (cfg or load_config())["b2"]
+        self.kinds = "fi" if self.c.get("skip_datetime", True) else "fiM"          # absolute timestamps are expected to move; skip them by default
 
     def decide(self, repair, drifted_df, history):
         try:
@@ -31,7 +32,7 @@ class B2Statistical(Gate):
         H = pooled(history)
         worst, escalate = None, None
         for col in H.columns:
-            if H[col].dtype.kind not in "fiM" or col not in out:
+            if H[col].dtype.kind not in self.kinds or col not in out:
                 continue
             h, a = numeric_view(H[col]).dropna().to_numpy(), numeric_view(out[col])
             if a.isna().mean() > 0.5:

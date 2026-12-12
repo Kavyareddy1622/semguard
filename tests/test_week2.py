@@ -1,4 +1,4 @@
-import json, shutil
+import copy, json, shutil
 import numpy as np, pandas as pd, pytest
 from interfaces import Repair
 from harness.config import load_config, ROOT
@@ -107,12 +107,13 @@ def test_rank_corr_not_poisoned_by_contaminated_history(base):
     assert violations(invs, i.clean_df) == [] and jt.check(i.clean_df) == []
 
 
-def test_semguard_never_rejects_correct_repairs(base):
+def test_semguard_never_rejects_correct_repairs_except_by_escalating_on_contaminated_history(base):
     g = make_gates(["SemGuard"]); good = OracleProposer(1.0, 0)
     for sid in ALL_SCENARIOS:
         for seed in range(5):
             i = inst(base, sid, seed)
-            assert evaluate_repair(i, good.propose(i), g)[0]["action"] == "accept", (sid, seed)
+            action = evaluate_repair(i, good.propose(i), g)[0]["action"]
+            assert action == ("escalate" if sid == "D8" else "accept"), (sid, seed, action)   # D8: history-health escalation
 
 
 def test_semguard_catches_what_marginals_miss(base):
@@ -130,12 +131,18 @@ def test_semguard_catches_what_marginals_miss(base):
     assert seen > 0
 
 
-def test_benign_evolution_flagged_by_marginals_not_by_semguard(base):
-    gates = {g.name: g for g in all_gates()}; noop = Repair("noop", {})
+def test_benign_time_slice_is_flagged_only_when_marginals_look_at_timestamps(base):
+    old = copy.deepcopy(CFG); old["b2"]["skip_datetime"] = old["b4"]["skip_datetime"] = False       # Week 2 behaviour
+    noop = Repair("noop", {})
     for seed in range(5):
         i = inst(base, "D7", seed)
-        assert gates["SemGuard"].decide(noop, i.drifted_df, i.history).action == "accept"
-        assert gates["B2"].decide(noop, i.drifted_df, i.history).action != "accept"
+        assert make_gates(["SemGuard"])[0].decide(noop, i.drifted_df, i.history).action == "accept"
+        d_old = make_gates(["B2"], old)[0].decide(noop, i.drifted_df, i.history)
+        assert d_old.action != "accept" and "tpep" in d_old.reason                                     # blocked because timestamps look shifted
+        for name in ["B2", "B4"]:                                                                      # default: never cites a timestamp column
+            d = make_gates([name], CFG)[0].decide(noop, i.drifted_df, i.history)
+            assert "tpep" not in d.reason, (name, seed, d.reason)
+        assert make_gates(["B2"], CFG)[0].decide(noop, i.drifted_df, i.history).action == "accept"
 
 
 def test_gates_catch_basic_wrong_repairs(base):

@@ -20,14 +20,9 @@ b2:                       # marginal statistics only (KS + PSI)
   psi_reject: 0.25
   psi_escalate: 0.10
   n_bins: 10
-  max_discrete: 30
-b4:
-  max_discrete: 30
-  cat_z: 4.0
-  cat_floor: 0.01
+  max_discrete: 30        # columns with <= this many distinct values use category proportions, not KS/quantile bins
+  skip_datetime: true     # numeric checks skip timestamp columns (absolute times are expected to move)
 miner:
-  scale_rel_tol: 0.25     # band 
-  
   range_slack: 0.05
   max_violation_rate: 0.005
   ordering_min_support: 0.999
@@ -38,6 +33,8 @@ miner:
   fd_min_gain: 0.05
   rank_min_abs: 0.40
   rank_min_tol: 0.10
+  stability_train_frac: 0.5   # share of history used as the earlier mining window in the stability check
+  scale_rel_tol: 0.25     # band half-width = max(25% of the median-of-batches, 4 sd of batch quantiles)
   arithmetic_min_support: 0.70   # real taxi totals follow the identity on ~74% of rows (source data quirk)
 joint:                    # joint category-numeric test (SemGuard)
   max_levels: 20
@@ -48,15 +45,22 @@ joint:                    # joint category-numeric test (SemGuard)
   perm_delta: 0.25        # minimum per-level gain of the best relabelling over the identity
 semguard:
   use_metamorphic: true
+  use_stability: true
+  history_health: true          # escalate when the history batches disagree on the scale of a column
+  history_max_q90_ratio: 10.0   # max/min batch q90 above this = contaminated history (only catches gross, >= ~10x, contamination)
 b3:
   range_slack: 0.05
   max_outside: 0.005
   max_unseen: 0.005
   max_domain: 30
 b4:
+  skip_datetime: true
   mean_z: 4.0
   std_factor: 1.5
   null_slack: 0.02
+  max_discrete: 30
+  cat_z: 4.0
+  cat_floor: 0.01
 grid:
   dev_seed_start: 0
   test_seed_start: 1000

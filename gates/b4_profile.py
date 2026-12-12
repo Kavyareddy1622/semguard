@@ -15,6 +15,7 @@ class B4Profile(Gate):
 
     def __init__(self, cfg=None):
         self.c = (cfg or load_config())["b4"]
+        self.kinds = "fi" if self.c.get("skip_datetime", True) else "fiM"
 
     def decide(self, repair, drifted_df, history):
         try:
@@ -28,7 +29,7 @@ class B4Profile(Gate):
             nr_h = float(numeric_view(H[col]).isna().mean()); nr = float(numeric_view(out[col]).isna().mean())
             if nr > nr_h + c["null_slack"] + 0.5 * nr_h:
                 return Decision("reject", f"expect_null_rate: {col} ({nr:.1%} vs {nr_h:.1%})", {"column": col})
-            if H[col].dtype.kind not in "fiM":
+            if H[col].dtype.kind not in self.kinds:
                 continue
             h, a = numeric_view(H[col]).dropna().to_numpy(), numeric_view(out[col]).dropna().to_numpy()
             if len(h) < 30 or len(a) < 30:

@@ -287,10 +287,10 @@ def mine_invariants(history: list, cfg: dict | None = None, stability: bool = Tr
     final = _candidates(history, cfg)
     if not stability or len(history) < 2:
         return final
-    k = (len(history) + 1) // 2
+    frac = cfg["miner"].get("stability_train_frac", 0.5)
+    k = max(1, min(len(history) - 1, int(round(frac * len(history)))))      # earlier window used to mine, the rest validates
     stable = {i.key() for i in _candidates(history[:k], cfg) if all(not i.check(b).violated for b in history[k:])}
     return [i for i in final if i.key() in stable]
-
 
 def violations(invs: list[Invariant], df: pd.DataFrame) -> list[tuple[Invariant, InvResult]]:
     out = []
