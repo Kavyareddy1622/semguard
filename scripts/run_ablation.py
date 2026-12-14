@@ -43,7 +43,8 @@ def task(args):
     for p in ps:
         prop = OracleProposer(p, cfg["seed"]); rep = prop.propose(inst)
         key = json.dumps({"t": rep.template, "p": rep.params}, sort_keys=True, default=str)
-        cache.setdefault(key, evaluate_repair(inst, rep, gates))
+        if key not in cache:                                    # NB: setdefault(key, evaluate_repair(...)) would evaluate eagerly and defeat the cache
+            cache[key] = evaluate_repair(inst, rep, gates)
         rows += [{**r, "split": split, "seed": seed, "proposer": prop.name} for r in cache[key]]
     return rows
 

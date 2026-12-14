@@ -1,0 +1,190 @@
+{
+  "recorded_at": "2026-12-14T16:04:15",
+  "python": "3.13.12",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "statsmodels": "0.15.0",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.68.0"
+  },
+  "git_commit": "421b82a9bff17c706a75b412798e9899c342ff40",
+  "git_tags_here": "thresholds-frozen",
+  "git_uncommitted_changes": "M README.md\n M app/_common.py\n M app/pages/1_Scenario_Explorer.py\n M app/pages/2_Gate_Comparison.py\n M app/pages/4_Counterexample_Loop.py\n M app/pages/5_Results_Dashboard.py\n M config.yaml\n M gates/__init__.py\n M gates/b2_statistical.py\n M gates/b3_history_overlap.py\n M gates/b4_profile.py\n M gates/b5_wellformed_meta.py\n M gates/metamorphic.py\n M gates/semguard.py\n M gates/utils.py\n M harness/evaluate.py\n M harness/feedback.py\n M harness/grid.py\n M harness/metrics.py\n M harness/safeio.py\n M harness/templates.py\n M invariants/cache.py\n M invariants/health.py\n M invariants/joint.py\n M invariants/miner.py\n M invariants/utils.py\n M paper/methods_draft.md\n M paper/taxonomy_table.md\n M proposers/evidence.py\n M proposers/llm.py\n M proposers/oracle.py\n M requirements.txt\n M scenarios/data_loading.py\n M scenarios/generators.py\n M scenarios/synthetic.py\n M scripts/check_real_data.py\n M scripts/debug_arithmetic.py\n M scripts/diagnose_baselines.py\n M scripts/print_invariants.py\n M scripts/run_ablation.py\n M scripts/run_grid.py\n M scripts/run_llm_first20.py\n M scripts/setup_check.py\n M scripts/summarize_results.py\n M scripts/time_tuner_instance.py\n M scripts/tune_thresholds.py\n M scripts/validate_generators.py\n M tests/test_health.py\n M tests/test_week2.py\n M tests/test_week3.py\n?? harness/counterexample_loop.py\n?? harness/feedback_experiment.py\n?? harness/stats.py\n?? paper/data_card.md\n?? scripts/analyze_results.py\n?? scripts/blocked_correct_reasons.py\n?? scripts/check_history_false_alarms.py\n?? scripts/check_history_health.py\n?? scripts/diagnose_history_scale.py\n?? scripts/llm_breakdown.py\n?? scripts/make_figures.py\n?? scripts/record_provenance.py\n?? scripts/run_feedback_experiment.py\n?? tests/test_week4.py\n?? tests/test_week4_stats.py\n?? tests/test_week4_tools.py",
+  "config_sha256": "7a417fe90740a747",
+  "config": {
+    "seed": 42,
+    "paths": {
+      "taxi_parquet": "data/taxi_sample.parquet",
+      "tpch_orders_parquet": "data/tpch_orders_sample.parquet"
+    },
+    "sample": {
+      "n_rows": 20000,
+      "taxi_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet"
+    },
+    "instance": {
+      "batch_size": 2000,
+      "n_history": 4
+    },
+    "b1": {
+      "sample_rows": 100,
+      "range_slack": 10.0,
+      "max_null_increase": 0.05,
+      "sandbox_timeout": 30
+    },
+    "b2": {
+      "ks_stat_threshold": 0.2,
+      "ks_alpha": 0.01,
+      "psi_reject": 0.25,
+      "psi_escalate": 0.1,
+      "n_bins": 10,
+      "max_discrete": 30,
+      "skip_datetime": true
+    },
+    "miner": {
+      "range_slack": 0.05,
+      "max_violation_rate": 0.005,
+      "ordering_min_support": 0.999,
+      "ordering_min_strict": 0.5,
+      "arithmetic_coef_tol": 0.05,
+      "arithmetic_resid_q": 0.99,
+      "fd_min_conf": 0.97,
+      "fd_min_gain": 0.05,
+      "rank_min_abs": 0.4,
+      "rank_min_tol": 0.1,
+      "stability_train_frac": 0.5,
+      "scale_rel_tol": 0.25,
+      "arithmetic_min_support": 0.7
+    },
+    "joint": {
+      "max_levels": 20,
+      "min_level_n": 50,
+      "tau": 0.1,
+      "alpha": 0.01,
+      "delta": 0.3,
+      "perm_delta": 0.25
+    },
+    "semguard": {
+      "use_metamorphic": true,
+      "use_stability": true,
+      "history_health": true,
+      "history_max_q90_ratio": 10.0
+    },
+    "b3": {
+      "range_slack": 0.05,
+      "max_outside": 0.005,
+      "max_unseen": 0.005,
+      "max_domain": 30
+    },
+    "b4": {
+      "skip_datetime": true,
+      "mean_z": 4.0,
+      "std_factor": 1.5,
+      "null_slack": 0.02,
+      "max_discrete": 30,
+      "cat_z": 4.0,
+      "cat_floor": 0.01
+    },
+    "grid": {
+      "dev_seed_start": 0,
+      "test_seed_start": 1000,
+      "proposer_ps": [
+        0.5,
+        0.75,
+        0.9
+      ]
+    },
+    "llm": {
+      "model": "qwen2.5-coder:3b",
+      "host": "http://localhost:11434",
+      "cache_dir": "cache/llm",
+      "temperature": 0,
+      "seed": 42
+    }
+  },
+  "results_files": {
+    "d4_check.csv": {
+      "rows": 420,
+      "sha256": "c8af29f14e735177",
+      "seed_min": 0,
+      "seed_max": 19,
+      "split": [
+        "dev"
+      ]
+    },
+    "generator_validation_dev.csv": {
+      "rows": 11,
+      "sha256": "c9336b8732083d9f"
+    },
+    "generator_validation_test.csv": {
+      "rows": 14,
+      "sha256": "855f3544207cb62c"
+    },
+    "llm_first20.csv": {
+      "rows": 140,
+      "sha256": "12d055367cd70ad1",
+      "seed_min": 0,
+      "seed_max": 19,
+      "split": [
+        "dev"
+      ]
+    },
+    "results.csv": {
+      "rows": 3360,
+      "sha256": "8bf74a9e1d5f07e4",
+      "seed_min": 0,
+      "seed_max": 19,
+      "split": [
+        "dev"
+      ]
+    },
+    "results_test.csv": {
+      "rows": 33600,
+      "sha256": "d0a7bff67cbe334c",
+      "seed_min": 1000,
+      "seed_max": 1199,
+      "split": [
+        "test"
+      ]
+    },
+    "tuning_ckpt_phase1.csv": {
+      "rows": 4800,
+      "sha256": "acee6aeb52276a0c",
+      "seed_min": 20,
+      "seed_max": 31
+    },
+    "tuning_ckpt_phase2.csv": {
+      "rows": 192,
+      "sha256": "9f3688619869c7d7",
+      "seed_min": 20,
+      "seed_max": 31
+    },
+    "tuning_ckpt_phase3.csv": {
+      "rows": 576,
+      "sha256": "2f30fde27d2493ec",
+      "seed_min": 60,
+      "seed_max": 71
+    },
+    "tuning_holdout.csv": {
+      "rows": 6,
+      "sha256": "aa105c783a9e01b3"
+    },
+    "tuning_sensitivity.csv": {
+      "rows": 68,
+      "sha256": "7bfe36efcedc3ba9"
+    },
+    "week3_dev_merged.csv": {
+      "rows": 3360,
+      "sha256": "442fda22010dab23",
+      "seed_min": 0,
+      "seed_max": 19,
+      "split": [
+        "dev"
+      ]
+    }
+  }
+}

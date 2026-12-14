@@ -6,20 +6,69 @@ from interfaces import Proposer, Repair
 from harness.config import ROOT, load_config
 from proposers.evidence import describe_drift
 
-PROMPT = """You repair SILENT semantic drift in a table: column names and types are unchanged but values changed meaning.
-Evidence about the incoming batch (compared with clean history):
+PROMPT = """You are an expert data repair assistant for SemGuard.
+
+Your task is to identify and repair ALL silent semantic corruption in the incoming batch.
+
+Evidence about the incoming batch compared with clean historical data:
 {evidence}
 
-Choose ONE repair template and give its parameters. Reply with ONLY a JSON object {{"template": ..., "params": {{...}}}}.
-Templates:
-- unit_scale: {{"column": str, "factor": number}}  multiply the drifted values by factor to restore them
-- null_normalize: {{"column": str, "sentinel": "" or number}}  turn that null stand-in back into missing
-- timezone_convert: {{"columns": [str, ...], "hours": number}}  ADD this many hours to restore the original timezone
-- code_remap: {{"column": str, "mapping": {{"drifted_code": restored_code}}}}
-- column_swap: {{"col_a": str, "col_b": str}}  two columns were exchanged
-- noop: {{}}  nothing needs repair (a legitimate change)
-- compound: {{"steps": [{{"template": ..., "params": {{...}}}}, ...]}}  several of the above, applied in order
+IMPORTANT INSTRUCTIONS:
+1. Carefully inspect ALL evidence before proposing a repair.
+2. Identify every independent corruption indicated by the evidence.
+3. Do not repair only the first or most obvious problem.
+4. If multiple different corruptions exist, use the compound template.
+5. A compound repair must contain all required repair steps in the correct order.
+6. If the verifier rejected a previous repair, carefully analyze its counterexample.
+7. Do not repeat a rejected repair unless you have corrected the underlying problem.
+8. Use the counterexample to identify the affected column and the type of correction required.
+9. Never invent columns. Use only columns present in the evidence.
+10. If no repair is necessary, use noop.
+11. Do not claim a repair is correct; SemGuard will independently verify it.
+
+Available repair templates:
+
+- unit_scale:
+  {"column": str, "factor": number}
+  Multiply the column values by the factor.
+
+- null_normalize:
+  {"column": str, "sentinel": "" or number}
+  Convert a sentinel value representing missing data into a missing value.
+
+- timezone_convert:
+  {"columns": [str, ...], "hours": number}
+  Add the specified number of hours to the datetime columns.
+
+- code_remap:
+  {"column": str, "mapping": {"drifted_code": "restored_code"}}
+  Restore changed categorical codes.
+
+- column_swap:
+  {"col_a": str, "col_b": str}
+  Restore two exchanged columns.
+
+- noop:
+  {}
+  Use only when no repair is needed.
+
+- compound:
+  {"steps": [
+    {"template": "unit_scale", "params": {"column": "price", "factor": 0.01}},
+    {"template": "code_remap", "params": {"column": "status", "mapping": {"1": "2", "2": "1"}}}
+  ]}
+  Use when multiple independent repairs are required. Include each repair step in the correct order.
+  (The example above uses an unrelated table; use only the columns shown in the evidence.)
+
+OUTPUT REQUIREMENTS:
+Return ONLY one valid JSON object.
+Do not include Markdown, explanations, or text outside the JSON.
+
+Required output structure:
+{"template": "template_name", "params": {}}
+
 {feedback}"""
+
 
 REQUIRED = {"unit_scale": ["column", "factor"], "null_normalize": ["column", "sentinel"], "timezone_convert": ["columns", "hours"],
             "code_remap": ["column", "mapping"], "column_swap": ["col_a", "col_b"], "noop": [], "compound": ["steps"]}
@@ -79,7 +128,7 @@ class OllamaProposer(Proposer):
 
     def propose(self, instance, feedback: str | None = None) -> Repair:
         fb = f"\nA previous attempt was rejected by the verifier:\n{feedback}\n" if feedback else ""
-        prompt = PROMPT.format(evidence=describe_drift(instance, self.cfg), feedback=fb)
+        prompt = PROMPT.replace("{evidence}", describe_drift(instance, self.cfg)).replace("{feedback}", fb)
         cols = set(instance.drifted_df.columns); err = None
         for attempt in range(2):                                   # one retry on malformed output
             text = self._ask(prompt if attempt == 0 else prompt + f"\nYour last answer was invalid ({err}). Answer again with valid JSON only.\nLast answer: {text[:300]}")

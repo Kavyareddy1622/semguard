@@ -1,4 +1,4 @@
-"""The repair templates. Pure functions: DataFrame in, new DataFrame out."""
+"""The five repair templates. Pure functions: DataFrame in, new DataFrame out."""
 import numpy as np
 import pandas as pd
 from interfaces import Repair

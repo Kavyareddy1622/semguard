@@ -24,8 +24,8 @@ class SemGuardGate(Gate):
         sg = self.cfg.get("semguard", {})
         use_metamorphic = sg.get("use_metamorphic", True) if use_metamorphic is None else use_metamorphic
         use_stability = sg.get("use_stability", True) if use_stability is None else use_stability
-        self.use_health = sg.get("history_health", True) if use_history_health is None else use_history_health
-        self.max_ratio = float(sg.get("history_max_q90_ratio", 10.0))
+        self.use_health = sg.get("history_health", sg.get("use_history_health", True)) if use_history_health is None else use_history_health
+        self.max_ratio = float(sg.get("history_max_q90_ratio", sg.get("history_scale_ratio", 10.0)))     # both key spellings are accepted
         self.families, self.use_joint, self.use_meta, self.use_stab, self.name = families, use_joint, use_metamorphic, use_stability, name
 
     def decide(self, repair, drifted_df, history):

@@ -1,4 +1,4 @@
-﻿"""WEEK 3: tune thresholds on the DEVELOPMENT split only. Every gate is tuned by the SAME rule, so no baseline is a straw man.
+"""WEEK 3: tune thresholds on the DEVELOPMENT split only. Every gate is tuned by the SAME rule, so no baseline is a straw man.
 
 Rule: for each parameter, evaluate a few values with all other parameters at their defaults ("one-at-a-time sensitivity").
   block = P(gate blocks a CORRECT repair), measured on scenarios D1-D7      (D8 has a poisoned history by design)

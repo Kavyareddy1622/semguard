@@ -2,6 +2,7 @@ import copy
 import numpy as np, pandas as pd
 import pytest
 from harness.config import load_config
+from gates import make_gates
 from gates.semguard import SemGuardGate
 from invariants.health import history_inconsistent, history_scale_report
 from scenarios.synthetic import make_synthetic_taxi

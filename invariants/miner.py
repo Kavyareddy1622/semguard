@@ -138,6 +138,7 @@ class RankCorrInv(Invariant):
         r = float(spearmanr(x[m], y[m]).statistic); diff = abs(r - self.rho)
         return InvResult(diff > self.tol, diff, f"spearman({self.a}, {self.b}) is {r:.2f}, history {self.rho:.2f}")
 
+
 @dataclass
 class ScaleInv(Invariant):
     """Robust location/scale of a continuous column (median and 90th percentile of a batch) stays inside the band
@@ -159,6 +160,8 @@ class ScaleInv(Invariant):
                 if dev > worst:
                     worst, msg = dev, f"{self.column}: the {int(q * 100)}th percentile is {x:.4g}, but historical batches stay within [{lo:.4g}, {hi:.4g}]"
         return InvResult(worst > 0, worst, msg or "ok")
+
+
 def _candidates(batches: list, cfg: dict) -> list[Invariant]:
     c = cfg["miner"]
     H = pooled(batches)
@@ -263,7 +266,7 @@ def _candidates(batches: list, cfg: dict) -> list[Invariant]:
             continue
         sd = float(np.std(per)) if len(per) > 1 else 0.0
         invs.append(RankCorrInv(a, b, rho, max(c["rank_min_tol"], 4 * sd)))
-        # ---- robust location/scale of continuous columns (per-batch quantiles)
+    # ---- robust location/scale of continuous columns (per-batch quantiles)
     for col in [x for x in H.columns if H[x].dtype.kind == "f" and H[x].nunique() >= 20]:
         bands = {}
         for q in (0.5, 0.9):
@@ -291,6 +294,7 @@ def mine_invariants(history: list, cfg: dict | None = None, stability: bool = Tr
     k = max(1, min(len(history) - 1, int(round(frac * len(history)))))      # earlier window used to mine, the rest validates
     stable = {i.key() for i in _candidates(history[:k], cfg) if all(not i.check(b).violated for b in history[k:])}
     return [i for i in final if i.key() in stable]
+
 
 def violations(invs: list[Invariant], df: pd.DataFrame) -> list[tuple[Invariant, InvResult]]:
     out = []

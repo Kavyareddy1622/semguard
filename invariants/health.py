@@ -9,8 +9,22 @@ import numpy as np
 import pandas as pd
 
 
+_CACHE: dict = {}
+
+
 def history_scale_report(history: list) -> dict:
-    """{column: max/min ratio of the per-batch abs q90} for numeric columns with a defined ratio."""
+    """{column: max/min ratio of the per-batch abs q90} for numeric columns with a defined ratio. Cached per history (it is asked once per decision)."""
+    key = tuple(id(h) for h in history)
+    if key in _CACHE:
+        return _CACHE[key][1]
+    out = _scale_report(history)
+    if len(_CACHE) >= 64:
+        _CACHE.pop(next(iter(_CACHE)))
+    _CACHE[key] = (history, out)                                     # keep `history` alive so the ids stay valid
+    return out
+
+
+def _scale_report(history: list) -> dict:
     out = {}
     for c in history[0].columns:
         if history[0][c].dtype.kind not in "fi":

@@ -83,6 +83,26 @@ def test_generator_validation_script_passes():
     assert r.returncode == 0, r.stdout[-800:] + r.stderr[-400:]
 
 
+def test_tuner_checkpoint_resumes_without_repeating_work(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import tune_thresholds as t
+    plan = [("B3|default", "B3", {}), ("B3|b3.max_outside=0.02", "B3", {("b3", "max_outside"): 0.02})]
+    ck = tmp_path / "ck.csv"
+    a = t.run_plan(plan, ["D1", "D2"], range(20, 22), CFG, 1, ck)
+    n_lines = len(pd.read_csv(ck))
+    b = t.run_plan(plan, ["D1", "D2"], range(20, 22), CFG, 1, ck)          # same plan: everything is skipped
+    assert len(pd.read_csv(ck)) == n_lines and len(a) == len(b) == 2 * 2 * 2
+    c = t.run_plan(plan, ["D1", "D2"], range(20, 23), CFG, 1, ck)          # one more seed per scenario: only the new instances run
+    assert len(c) == 2 * 3 * 2 and len(pd.read_csv(ck)) == n_lines + 2 * 2
+
+
+def test_quick_preset_is_a_subset_of_the_full_specs():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import tune_thresholds as t
+    full = {(s[1], s[2]) for s in t.SPECS}
+    assert t.QUICK <= full and len(t.QUICK) < len(full)
+
+
 def test_csv_append_survives_a_temporary_windows_file_lock(tmp_path, monkeypatch):
     from harness import safeio
     calls = {"n": 0}; real = pd.DataFrame.to_csv

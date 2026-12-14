@@ -16,6 +16,8 @@ def run_metamorphic(repair: Repair, df: pd.DataFrame, seed: int = 0) -> list[dic
     if len(out) != len(df) or not out.index.equals(df.index):
         fails.append({"relation": "row_count_and_keys", "message": f"row count/index changed ({len(df)} -> {len(out)})"})
     touched = touched_columns(repair)
+    if "compound" != repair.template:
+        pass
     for c in df.columns:                                    # locality: untouched columns must be unchanged
         if c not in touched and c in out and not df[c].reset_index(drop=True).equals(out[c].reset_index(drop=True)):
             fails.append({"relation": "locality", "message": f"column {c} changed but the repair does not target it"})
