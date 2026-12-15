@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-14T16:04:15",
+  "recorded_at": "2026-12-15T09:37:59",
   "python": "3.13.12",
   "platform": "Windows-10-10.0.19045-SP0",
   "libraries": {
@@ -12,9 +12,9 @@
     "matplotlib": "3.11.2",
     "streamlit": "1.68.0"
   },
-  "git_commit": "421b82a9bff17c706a75b412798e9899c342ff40",
-  "git_tags_here": "thresholds-frozen",
-  "git_uncommitted_changes": "M README.md\n M app/_common.py\n M app/pages/1_Scenario_Explorer.py\n M app/pages/2_Gate_Comparison.py\n M app/pages/4_Counterexample_Loop.py\n M app/pages/5_Results_Dashboard.py\n M config.yaml\n M gates/__init__.py\n M gates/b2_statistical.py\n M gates/b3_history_overlap.py\n M gates/b4_profile.py\n M gates/b5_wellformed_meta.py\n M gates/metamorphic.py\n M gates/semguard.py\n M gates/utils.py\n M harness/evaluate.py\n M harness/feedback.py\n M harness/grid.py\n M harness/metrics.py\n M harness/safeio.py\n M harness/templates.py\n M invariants/cache.py\n M invariants/health.py\n M invariants/joint.py\n M invariants/miner.py\n M invariants/utils.py\n M paper/methods_draft.md\n M paper/taxonomy_table.md\n M proposers/evidence.py\n M proposers/llm.py\n M proposers/oracle.py\n M requirements.txt\n M scenarios/data_loading.py\n M scenarios/generators.py\n M scenarios/synthetic.py\n M scripts/check_real_data.py\n M scripts/debug_arithmetic.py\n M scripts/diagnose_baselines.py\n M scripts/print_invariants.py\n M scripts/run_ablation.py\n M scripts/run_grid.py\n M scripts/run_llm_first20.py\n M scripts/setup_check.py\n M scripts/summarize_results.py\n M scripts/time_tuner_instance.py\n M scripts/tune_thresholds.py\n M scripts/validate_generators.py\n M tests/test_health.py\n M tests/test_week2.py\n M tests/test_week3.py\n?? harness/counterexample_loop.py\n?? harness/feedback_experiment.py\n?? harness/stats.py\n?? paper/data_card.md\n?? scripts/analyze_results.py\n?? scripts/blocked_correct_reasons.py\n?? scripts/check_history_false_alarms.py\n?? scripts/check_history_health.py\n?? scripts/diagnose_history_scale.py\n?? scripts/llm_breakdown.py\n?? scripts/make_figures.py\n?? scripts/record_provenance.py\n?? scripts/run_feedback_experiment.py\n?? tests/test_week4.py\n?? tests/test_week4_stats.py\n?? tests/test_week4_tools.py",
+  "git_commit": "b85bafc325f2d89929529861ac8d1525a08c2bf4",
+  "git_tags_here": "week4-test-grid",
+  "git_uncommitted_changes": "M harness/feedback_experiment.py\n?? paper/week4/ablation_test.csv\n?? paper/week4/feedback_experiment.csv\n?? paper/week4/figures/",
   "config_sha256": "7a417fe90740a747",
   "config": {
     "seed": 42,
@@ -107,6 +107,15 @@
     }
   },
   "results_files": {
+    "ablation_test.csv": {
+      "rows": 36000,
+      "sha256": "3eb52f419a162c8c",
+      "seed_min": 1000,
+      "seed_max": 1099,
+      "split": [
+        "test"
+      ]
+    },
     "d4_check.csv": {
       "rows": 420,
       "sha256": "c8af29f14e735177",
@@ -115,6 +124,12 @@
       "split": [
         "dev"
       ]
+    },
+    "feedback_experiment.csv": {
+      "rows": 180,
+      "sha256": "cda175b5e489caec",
+      "seed_min": 1000,
+      "seed_max": 1059
     },
     "generator_validation_dev.csv": {
       "rows": 11,

@@ -13,10 +13,13 @@ def evaluate_arms(instance, proposer, verifier, retries: int = 1) -> list[dict]:
     for mode in MODES:
         res = run_counterexample_loop(instance, proposer, verifier, max_attempts=1 + retries, feedback_mode=mode)
         first = res["attempts"][0] if res["attempts"] else {}
+        last = res["attempts"][-1] if res["attempts"] else {}
+        show = lambda a: f"{a.get('template')} {a.get('params')}"[:170] if a else ""
         rows.append(dict(scenario=instance.scenario_id, seed=instance.params.get("seed"), det_class=instance.det_class, feedback_mode=mode,
                          status=res["status"], n_attempts=len(res["attempts"]), first_action=first.get("action"),
                          final_correct=res["final_correct"], silent_corruption=res["silent_corruption"],
                          recovered=bool(first.get("action") == "reject" and res["status"] == "accept" and res["final_correct"]),
+                         first_repair=show(first), final_repair=show(last), first_reason=str(first.get("reason", ""))[:110],
                          reason=str(res["reason"])[:140]))
     return rows
 
