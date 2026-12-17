@@ -1,6 +1,6 @@
 """WEEK 4: every figure of the paper, produced by a script (nothing is drawn by hand).
   python scripts/make_figures.py --grid results/results_test.csv --ablation results/ablation_test.csv --feedback results/feedback_experiment.csv
-Fig 1  ablation of SemGuard components (WrongAccept and CorrectBlocked with 95% cluster-bootstrap CIs)
+Fig 1  ablation of SemDriftGuard components (WrongAccept and CorrectBlocked with 95% cluster-bootstrap CIs)
 Fig 2a effect of proposer strength (oracle accuracy) on WrongAccept, per gate
 Fig 2b feedback arms (no retry / generic / invariant-derived) from run_feedback_experiment.py
 Missing inputs are skipped with a message."""
@@ -15,6 +15,13 @@ from statsmodels.stats.proportion import proportion_confint
 from harness.config import ROOT
 from harness import stats
 from harness.feedback_experiment import summarize_arms
+
+DISPLAY_NAMES = {"SemGuard": "SemDriftGuard"}
+
+
+def rename_display(series):
+    return series.astype(str).str.replace("SemGuard", "SemDriftGuard", regex=False)
+
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--grid", default="results/results_test.csv"); ap.add_argument("--ablation", default="results/ablation_test.csv")
@@ -34,6 +41,7 @@ def load(path):
 ab = load(a.ablation)
 if ab is not None:
     t = stats.overall_table(stats.instance_counts(ab), a.boot).sort_values("WrongAccept", ascending=False).reset_index(drop=True)
+    t["gate"] = rename_display(t["gate"])
     fig, axes = plt.subplots(1, 2, figsize=(10, 0.38 * len(t) + 1.6), sharey=True)
     for ax, m, title in [(axes[0], "WrongAccept", "Wrong repairs accepted (lower is better)"), (axes[1], "CorrectBlocked", "Correct repairs blocked (lower is better)")]:
         est, lo, hi = t[m].to_numpy(), t[m + "_lo"].to_numpy(), t[m + "_hi"].to_numpy()
@@ -41,7 +49,7 @@ if ab is not None:
         ax.barh(range(len(t)), est, xerr=[est - lo, hi - est], color=colors, ecolor="black", capsize=2)
         ax.set_title(title); ax.set_xlabel(m)
     axes[0].set_yticks(range(len(t))); axes[0].set_yticklabels(t.gate); axes[0].invert_yaxis()
-    fig.suptitle("Figure 1. Ablation of SemGuard components (95% cluster-bootstrap CI)"); fig.tight_layout(); fig.savefig(out / "fig1_ablation.png", dpi=200); plt.close(fig)
+    fig.suptitle("Figure 1. Ablation of SemDriftGuard components (95% cluster-bootstrap CI)"); fig.tight_layout(); fig.savefig(out / "fig1_ablation.png", dpi=200); plt.close(fig)
     t.to_csv(out / "fig1_ablation_data.csv", index=False); print("  wrote fig1_ablation.png")
 
 # ---- Figure 2a: proposer strength
@@ -50,9 +58,11 @@ if gr is not None and gr.proposer.nunique() > 1:
     gr["acc"] = gr.proposer.str.extract(r"p([0-9.]+)$")[0].astype(float); rows = []
     for acc, g in gr.groupby("acc"):
         o = stats.overall_table(stats.instance_counts(g), a.boot)[["gate", "WrongAccept", "WrongAccept_lo", "WrongAccept_hi"]]; o["acc"] = acc; rows.append(o)
-    d = pd.concat(rows); fig, ax = plt.subplots(figsize=(6.5, 4))
+    d = pd.concat(rows)
+    d["gate"] = d["gate"].replace(DISPLAY_NAMES)
+    fig, ax = plt.subplots(figsize=(6.5, 4))
     for gate, g in d.groupby("gate"):
-        g = g.sort_values("acc"); ax.plot(g.acc, g.WrongAccept, marker="o", label=gate, lw=2.5 if gate == "SemGuard" else 1.2)
+        g = g.sort_values("acc"); ax.plot(g.acc, g.WrongAccept, marker="o", label=gate, lw=2.5 if gate == "SemDriftGuard" else 1.2)
         ax.fill_between(g.acc, g.WrongAccept_lo, g.WrongAccept_hi, alpha=0.12)
     ax.set_xlabel("proposer accuracy (oracle p)"); ax.set_ylabel("WrongAccept"); ax.legend(ncol=2, frameon=False)
     ax.set_title("Figure 2a. Wrong repairs accepted vs proposer strength"); fig.tight_layout(); fig.savefig(out / "fig2a_proposer_strength.png", dpi=200); plt.close(fig)
