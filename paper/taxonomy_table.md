@@ -3,7 +3,7 @@
 Classes (provisional, align with the proposal): A = visible to column-level checks; B = needs cross-column relations;
 C = needs the joint category-numeric test; D = invisible to history-based checks; N = benign.
 
-| Scenario | Variant | Class | Why | Predicted: marginal gates (B2-B4) | Predicted: SemGuard |
+| Scenario | Variant | Class | Why | Predicted: marginal gates (B2-B4) | Predicted: SemDriftGuard |
 |---|---|---|---|---|---|
 | D1 | unit scaling | A | column values change scale | detect | detect |
 | D2 | null sentinel | A | dtype / null profile / range change | partly (depends on dtype) | detect |

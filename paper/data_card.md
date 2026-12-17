@@ -1,4 +1,4 @@
-# Data card: SemDrift-Eval (SemGuard evaluation suite)
+# Data card: SemDrift-Eval (SemDriftGuard evaluation suite)
 
 **Source data.** NYC Yellow Taxi trip records, January 2024 (NYC TLC open data). 20,000 rows sampled with a fixed seed after removing impossible trips
 (non-positive fare or distance, dropoff before pickup, trips over 4 hours, trips outside January). 16 columns plus one derived column, `trip_class`

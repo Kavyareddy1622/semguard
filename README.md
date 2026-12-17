@@ -1,7 +1,7 @@
-# SemGuard: verifying LLM-proposed repairs of silent semantic drift
+# SemDriftGuard: verifying LLM-proposed repairs of silent semantic drift
 
 Final-year project. A repair proposed for a silent semantic drift (names and types unchanged, meaning changed) is accepted, rejected or
-escalated by a *gate*. We compare six baseline gates (B0-B5) with SemGuard (mined invariants + joint category-numeric test + metamorphic
+escalated by a *gate*. We compare six baseline gates (B0-B5) with SemDriftGuard (mined invariants + joint category-numeric test + metamorphic
 checks + history-health escalation) on identical repairs, on real NYC taxi data with injected drift and exact ground truth.
 
 ## Setup (Windows PowerShell; always activate the virtual environment first)
@@ -30,7 +30,7 @@ After the freeze do not edit: `scenarios/generators.py`, `scenarios/synthetic.py
 
 ## Layout
 `interfaces.py` shared dataclasses | `config.yaml` every seed and threshold | `scenarios/` generators D1-D8 | `invariants/` miner, joint test, history health |
-`gates/` B0-B5 and SemGuard | `proposers/` oracle, local LLM (cached) | `harness/` templates, sandbox, grid, statistics, counterexample loop |
+`gates/` B0-B5 and SemDriftGuard | `proposers/` oracle, local LLM (cached) | `harness/` templates, sandbox, grid, statistics, counterexample loop |
 `scripts/` experiments and analysis | `app/` Streamlit | `paper/` drafts, data card | `tests/`
 
 ## Metrics (all pooled; a ratio with no accepted repair is undefined, never 0)

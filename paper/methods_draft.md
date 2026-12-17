@@ -45,9 +45,9 @@ reversible repairs (unit scale, timezone, remap, swap).
 B0 accept all. B1 schema diff + sandbox + small-sample check with loose ranges (DriftMender-style). B2 per-column KS and PSI.
 B3 history-overlap (value range, value domain, null rate; AVH-style, implemented from the published idea). B4 automatic
 column profile with Great-Expectations-style expectations (custom profiler; mean within 4 standard errors, std within a factor).
-B5 well-formedness + metamorphic relations only. **SemGuard**: repaired batch must satisfy all mined invariants and pass the
+B5 well-formedness + metamorphic relations only. **SemDriftGuard**: repaired batch must satisfy all mined invariants and pass the
 joint test and the metamorphic relations; the decision is deterministic (no LLM, no tuned confidence score).
 
 ## 3.7 Counterexample feedback
-On rejection SemGuard returns the violated invariant, up to three failing rows and (for the joint test) the suggested mapping.
+On rejection SemDriftGuard returns the violated invariant, up to three failing rows and (for the joint test) the suggested mapping.
 Two feedback types are compared with no feedback: invariant-derived and generic ("your repair failed").

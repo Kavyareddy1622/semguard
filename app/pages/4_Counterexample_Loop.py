@@ -93,7 +93,7 @@ st.divider()
 st.subheader("Run counterexample-guided repair")
 
 st.write(
-    "SemGuard independently verifies every proposed repair. "
+    "SemDriftGuard independently verifies every proposed repair. "
     "Rejected proposals generate feedback for the next attempt."
 )
 
@@ -131,7 +131,7 @@ if "week4_loop_result" in st.session_state:
     r2.metric("Final status", result["status"].upper())
 
     if result["status"] == "accept":
-        st.success("Repair accepted by SemGuard.")
+        st.success("Repair accepted by SemDriftGuard.")
     else:
         st.warning("Repair escalated for human review.")
 

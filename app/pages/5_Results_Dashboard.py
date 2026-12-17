@@ -10,8 +10,10 @@ import streamlit as st
 from harness.config import ROOT
 from harness.metrics import summarize, scr, fpr
 
-st.set_page_config(page_title="SemGuard Results", layout="wide")
-st.title("SemGuard Results Dashboard")
+DISPLAY_NAME = {"SemGuard": "SemDriftGuard"}
+
+st.set_page_config(page_title="SemDriftGuard Results", layout="wide")
+st.title("SemDriftGuard Results Dashboard")
 st.caption("Frozen Test Split (1,600 instances) & Development Comparisons")
 
 results_dir = ROOT / "results"
@@ -41,7 +43,17 @@ file_path = available[selected]
 def load_csv(path_str: str) -> pd.DataFrame:
     return pd.read_csv(path_str)
 
+def rename_gate_display(frame: pd.DataFrame) -> pd.DataFrame:
+    out = frame.copy()
+    for col in out.columns:
+        if out[col].dtype == object or str(out[col].dtype) == "string":
+            out[col] = out[col].str.replace("SemGuard", "SemDriftGuard", regex=False)
+    return out
+
 df = load_csv(str(file_path))
+if "gate" in df.columns:
+    df["gate"] = df["gate"].replace(DISPLAY_NAME)
+
 st.success(f"Loaded `{file_path.name}` ({len(df):,} rows)")
 
 # Optional scenario filter (handy for showing D1-D7 without D8)
@@ -101,22 +113,22 @@ if file_path.name == "results_test.csv":
     with tab1:
         t1 = (results_dir / "tables_no_d8" / "table1_overall.csv") if exclude_d8 else (tables_dir / "table1_overall.csv")
         if t1.exists():
-            st.dataframe(load_csv(str(t1)), use_container_width=True)
+            st.dataframe(rename_gate_display(load_csv(str(t1))), use_container_width=True)
         else:
             st.info("Run `python scripts/analyze_results.py` to generate Table 1.")
 
     with tab2:
         t2 = (results_dir / "tables_no_d8" / "table2_paired.csv") if exclude_d8 else (tables_dir / "table2_paired.csv")
         if t2.exists():
-            st.dataframe(load_csv(str(t2)), use_container_width=True)
+            st.dataframe(rename_gate_display(load_csv(str(t2))), use_container_width=True)
         else:
             st.info("Run `python scripts/analyze_results.py` to generate Table 2.")
 
     with tab3:
         cc = results_dir / "class_c_breakdown.csv"
         if cc.exists():
-            st.caption("Frequency-preserving D4-balanced (trip_class, 72 test instances): SemGuard blocks 72/72 uncorrected swaps; marginal gates block 0/72.")
-            st.dataframe(load_csv(str(cc)), use_container_width=True)
+            st.caption("Frequency-preserving D4-balanced (trip_class, 72 test instances): SemDriftGuard blocks 72/72 uncorrected swaps; marginal gates block 0/72.")
+            st.dataframe(rename_gate_display(load_csv(str(cc))), use_container_width=True)
         else:
             st.info("Run `python scripts/class_c_breakdown.py` to generate Class-C breakdown.")
 

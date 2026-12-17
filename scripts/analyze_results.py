@@ -22,7 +22,11 @@ df = pd.read_csv(ROOT / a.input)
 if a.only:
     df = df[df.scenario.isin(a.only)]
 if a.exclude:
-    df = df[~df.scenario.isin(a.exclude)]; out = ROOT / a.out; out.mkdir(parents=True, exist_ok=True); pd.set_option("display.width", 220)
+    df = df[~df.scenario.isin(a.exclude)]
+out = ROOT / a.out
+out.mkdir(parents=True, exist_ok=True)
+pd.set_option("display.width", 220)
+
 split = ",".join(sorted(df["split"].astype(str).unique())) if "split" in df else "?"
 if "det_class" in df and not a.keep_d8_in_d:                    # D8: every history-based gate may block everything because the HISTORY is bad; that is not detection
     df["det_class"] = df["det_class"].where(df.scenario != "D8", "H")
