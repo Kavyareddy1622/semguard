@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -11,232 +10,134 @@ import streamlit as st
 from harness.config import ROOT
 from harness.metrics import summarize, scr, fpr
 
-
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
-
-st.set_page_config(
-    page_title="SemGuard Results",
-    layout="wide"
-)
-
+st.set_page_config(page_title="SemGuard Results", layout="wide")
 st.title("SemGuard Results Dashboard")
-st.caption("Experimental Evaluation – Week 2 and Week 3")
+st.caption("Frozen Test Split (1,600 instances) & Development Comparisons")
 
 results_dir = ROOT / "results"
-
+tables_dir = results_dir / "tables"
+figures_dir = results_dir / "figures"
 
 # --------------------------------------------------
-# AVAILABLE FINAL DATASETS
+# AVAILABLE DATASETS (default: frozen test split)
 # --------------------------------------------------
-
 datasets = {
-    "Week 3 – Final (History Health)": "week3_dev_historyhealth.csv",
-    "Week 2 – Baseline": "week2_baseline.csv",
+    "Week 4 – Frozen Test Split (results_test.csv)": results_dir / "results_test.csv",
+    "Week 3 – Dev Merged (week3_dev_merged.csv)": results_dir / "week3_dev_merged.csv",
+    "Week 2 – Dev Grid (results.csv)": results_dir / "results.csv",
+    "Dev – Local LLM First 20 (llm_first20.csv)": results_dir / "llm_first20.csv",
 }
 
-available = {
-    label: results_dir / filename
-    for label, filename in datasets.items()
-    if (results_dir / filename).exists()
-}
+available = {label: path for label, path in datasets.items() if path.exists()}
 
 if not available:
-    st.error("No evaluation CSV files found in the results folder.")
+    st.error("No evaluation CSV files found in results/. Run `python scripts/run_grid.py --split test --n 200` first.")
     st.stop()
 
-
-# --------------------------------------------------
-# DATASET SELECTION
-# --------------------------------------------------
-
-selected = st.selectbox(
-    "Select evaluation results",
-    list(available.keys()),
-    index=0
-)
-
+selected = st.sidebar.selectbox("Select evaluation results", list(available.keys()), index=0)
 file_path = available[selected]
-df = pd.read_csv(file_path)
 
-st.success(f"Loaded: {file_path.name}")
+@st.cache_data(show_spinner=False)
+def load_csv(path_str: str) -> pd.DataFrame:
+    return pd.read_csv(path_str)
 
+df = load_csv(str(file_path))
+st.success(f"Loaded `{file_path.name}` ({len(df):,} rows)")
+
+# Optional scenario filter (handy for showing D1-D7 without D8)
+all_scenarios = sorted(df["scenario"].unique())
+exclude_d8 = st.sidebar.checkbox("Exclude D8 (contaminated history)", value=False)
+view_df = df[df["scenario"] != "D8"] if exclude_d8 and "D8" in all_scenarios else df
 
 # --------------------------------------------------
 # SUMMARY METRICS
 # --------------------------------------------------
-
 c1, c2, c3, c4 = st.columns(4)
-
-c1.metric("Evaluation Rows", len(df))
-c2.metric("Scenarios", df["scenario"].nunique())
-c3.metric("Gates", df["gate"].nunique())
-
-c4.metric(
-    "Proposers",
-    df["proposer"].nunique()
-    if "proposer" in df.columns
-    else "N/A"
-)
-
+c1.metric("Decision Rows", f"{len(view_df):,}")
+c2.metric("Scenarios", view_df["scenario"].nunique())
+c3.metric("Gates", view_df["gate"].nunique())
+c4.metric("Proposers", view_df["proposer"].nunique() if "proposer" in view_df.columns else "N/A")
 
 # --------------------------------------------------
 # OVERALL GATE COMPARISON
 # --------------------------------------------------
-
 st.subheader("Overall Gate Comparison")
-st.caption("Lower SCR and FPR are better.")
-
-overall = summarize(df, by=("gate",))
-
-st.dataframe(
-    overall.round(3),
-    use_container_width=True
-)
-
+st.caption("Lower WrongAccept, SCR, CorrectBlocked, and FPR are better.")
+overall = summarize(view_df, by=("gate",))
+st.dataframe(overall.round(3), use_container_width=True)
 
 # --------------------------------------------------
 # SCENARIO-WISE PERFORMANCE
 # --------------------------------------------------
-
 st.subheader("Scenario-wise Performance")
+metric = st.selectbox("Choose metric", ["WrongAccept", "CorrectBlocked", "SCR", "FPR", "Escalation"])
 
-metric = st.selectbox(
-    "Choose metric",
-    [
-        "SCR",
-        "FPR",
-        "WrongAccept",
-        "CorrectBlocked",
-        "Escalation"
-    ]
-)
-
-if metric in ["SCR", "FPR"]:
-
+if metric in ("SCR", "FPR"):
     fn = scr if metric == "SCR" else fpr
-
-    table = (
-        df.groupby(["scenario", "gate"])
-        .apply(fn, include_groups=False)
-        .unstack("gate")
-    )
-
+    table = view_df.groupby(["scenario", "gate"]).apply(fn, include_groups=False).unstack("gate")
 else:
-
     if metric == "WrongAccept":
-
-        values = (
-            (df["action"] == "accept")
-            & (~df["repair_correct"].astype(bool))
-        )
-
+        vals = (view_df["action"] == "accept") & (~view_df["repair_correct"].astype(bool))
     elif metric == "CorrectBlocked":
-
-        values = (
-            df["action"].isin(["reject", "escalate"])
-            & df["repair_correct"].astype(bool)
-        )
-
+        vals = view_df["action"].isin(["reject", "escalate"]) & view_df["repair_correct"].astype(bool)
     else:
-
-        values = df["action"] == "escalate"
-
-    temp = df.assign(
-        metric_value=values.astype(float)
+        vals = view_df["action"] == "escalate"
+    table = view_df.assign(val=vals.astype(float)).pivot_table(
+        index="scenario", columns="gate", values="val", aggfunc="mean"
     )
 
-    table = temp.pivot_table(
-        index="scenario",
-        columns="gate",
-        values="metric_value",
-        aggfunc="mean"
-    )
-
-
-st.dataframe(
-    table.round(3),
-    use_container_width=True
-)
-
-st.subheader(f"{metric} Comparison")
-
+st.dataframe(table.round(3), use_container_width=True)
 st.bar_chart(table)
 
-
 # --------------------------------------------------
-# WEEK 3 DETAILED SCENARIO RESULTS
-# Show ONLY when Week 3 is selected
+# WEEK 4 BOOTSTRAP TABLES, CLASS C & FIGURES
 # --------------------------------------------------
-
-if selected == "Week 3 – Final (History Health)":
-
+if file_path.name == "results_test.csv":
     st.divider()
+    st.subheader("Week 4 Statistical Tables & Class-C Breakdown")
 
-    st.subheader("Week 3 – Complete D1 to D8 Results")
+    tab1, tab2, tab3, tab4 = st.tabs(["Table 1 (95% CI)", "Table 2 (Paired Tests)", "Class C Breakdown", "Figures"])
 
-    summary_file = (
-        results_dir / "week3_scenario_summary.csv"
-    )
+    with tab1:
+        t1 = (results_dir / "tables_no_d8" / "table1_overall.csv") if exclude_d8 else (tables_dir / "table1_overall.csv")
+        if t1.exists():
+            st.dataframe(load_csv(str(t1)), use_container_width=True)
+        else:
+            st.info("Run `python scripts/analyze_results.py` to generate Table 1.")
 
-    if summary_file.exists():
+    with tab2:
+        t2 = (results_dir / "tables_no_d8" / "table2_paired.csv") if exclude_d8 else (tables_dir / "table2_paired.csv")
+        if t2.exists():
+            st.dataframe(load_csv(str(t2)), use_container_width=True)
+        else:
+            st.info("Run `python scripts/analyze_results.py` to generate Table 2.")
 
-        scenario_df = pd.read_csv(summary_file)
+    with tab3:
+        cc = results_dir / "class_c_breakdown.csv"
+        if cc.exists():
+            st.caption("Frequency-preserving D4-balanced (trip_class, 72 test instances): SemGuard blocks 72/72 uncorrected swaps; marginal gates block 0/72.")
+            st.dataframe(load_csv(str(cc)), use_container_width=True)
+        else:
+            st.info("Run `python scripts/class_c_breakdown.py` to generate Class-C breakdown.")
 
-        st.dataframe(
-            scenario_df.round(3),
-            use_container_width=True
-        )
-
-        st.download_button(
-            label="Download Week 3 Scenario Summary",
-            data=scenario_df.to_csv(index=False),
-            file_name="week3_scenario_summary.csv",
-            mime="text/csv"
-        )
-
-        # SemGuard-specific results
-        st.subheader("SemGuard Final Performance")
-
-        semguard_df = scenario_df[
-            scenario_df["Gate"] == "SemGuard"
+    with tab4:
+        figs = [
+            ("Ablation Study (Figure 1)", figures_dir / "fig1_ablation.png"),
+            ("Proposer Strength (Figure 2a)", figures_dir / "fig2a_proposer_strength.png"),
+            ("Counterexample Feedback Loop (Figure 2b)", figures_dir / "fig2b_feedback.png"),
         ]
-
-        st.dataframe(
-            semguard_df.round(3),
-            use_container_width=True
-        )
-
-    else:
-
-        st.warning(
-            "Week 3 scenario summary CSV was not found."
-        )
-
+        for title, p in figs:
+            if p.exists():
+                st.markdown(f"**{title}**")
+                st.image(str(p), use_container_width=True)
 
 # --------------------------------------------------
 # LATENCY COMPARISON
 # --------------------------------------------------
-
-if "latency_s" in df.columns:
-
+if "latency_s" in view_df.columns:
     st.divider()
-
-    st.subheader("Mean Latency per Decision (seconds)")
-
-    latency = df.groupby("gate")["latency_s"].mean()
-
-    st.bar_chart(latency)
-
-
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
+    st.subheader("Median Latency per Decision (seconds)")
+    st.bar_chart(view_df.groupby("gate")["latency_s"].median())
 
 st.divider()
-
-st.caption(
-    f"Currently viewing: {selected} | "
-    f"Total records: {len(df)}"
-)
+st.caption(f"Viewing: {selected} | Rows shown: {len(view_df):,}")
